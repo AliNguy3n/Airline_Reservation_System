@@ -1,0 +1,174 @@
+﻿
+@{
+    ViewData["Title"] = "SusssessBooking";
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+@model IEnumerable<CLIENT.Models.TicketModel>;
+<style>
+    .background_image {
+        position: relative;
+        z-index: 0; /* Đặt lớp nền phía sau */
+    }
+
+<<<<<<< HEAD
+        .background_image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70%;
+            height: 100%;
+            background-image: url("/publicresource/img/logo_main.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05; /* Thay đổi độ mờ */
+            z-index: -1; /* Đưa background xuống dưới nội dung */
+        }
+</style>
+
+<div class="background_image">
+<h4>SusssessBooking</h4>
+
+<div class="d-flex justify-content-around ">
+    <div>
+        <p class="fs-3 text-primary">
+            <span>
+                    <i class="fa-brands fa-cc-paypal"></i>
+            </span>
+            <a asp-action="Checkout" asp-controller="FlightBooking">Payment</a>
+        </p>
+    </div>
+    <div>
+        <h2 id="totalPrice">
+                <span class="text-secondary">Total Price:</span>
+            $@TempData["TotalPrice"]
+        </h2>
+    </div>
+</div>
+=======
+<style>
+    .background_image {
+        position: relative;
+        z-index: 0;
+    }
+
+        .background_image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70%;
+            height: 100%;
+            background-image: url("https://imagestorage00.blob.core.windows.net/storageimage/logo_main.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05;
+            z-index: -1;
+        }
+</style>
+
+<div class="background_image">
+    <h4>SusssessBooking</h4>
+
+    <div class="d-flex justify-content-around ">
+        <div>
+            <p class="fs-3 text-primary">
+                <span>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                </span>
+                <a asp-action="Checkout" asp-controller="FlightBooking">Payment</a>
+            </p>
+        </div>
+        <div>
+            <h2 id="totalPrice">
+                <span class="text-secondary">Total Price:</span>
+                $@TempData["TotalPrice"]
+            </h2>
+        </div>
+    </div>
+>>>>>>> b5b9186 (Done-Latest)
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.TicketNumber)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+
+<<<<<<< HEAD
+            <th>
+                @Html.DisplayNameFor(model => model.PaymentStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TicketTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PaymentTime)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TicketNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TicketTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentTime)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+=======
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentStatus)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.TicketTime)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentTime)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TicketNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaymentStatus)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TicketTime)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaymentTime)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+>>>>>>> b5b9186 (Done-Latest)
+</div>

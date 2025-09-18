@@ -1,0 +1,79 @@
+﻿@model CLIENT.Models.RegisterModel
+
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/User/register.css" />
+
+<div class="bg-glass">
+        <div class="row background-register container">
+            <div class="col-md-4 card-body">
+                <form asp-action="Register" asp-controller="User">
+                    <p class="title">Register </p>
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="Account.Email" class="control-label">Email<span class="star">*</span></label>
+                        <input asp-for="Account.Email" class="form-control" />
+                        <span asp-validation-for="Account.Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Account.Password" class="control-label">Password<span class="star">*</span></label>
+                        <input asp-for="Account.Password" type="password" class="form-control" />
+                        <span asp-validation-for="Account.Password" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Passenger.FirstName" class="control-label">First Name<span class="star">*</span></label>
+                        <input asp-for="Passenger.FirstName" class="form-control" />
+                        <span asp-validation-for="Passenger.FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Passenger.LastName" class="control-label">Last Name<span class="star">*</span></label>
+                        <input asp-for="Passenger.LastName" class="form-control" />
+                        <span asp-validation-for="Passenger.LastName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Passenger.Address" class="control-label">Address<span class="star">*</span></label>
+                        <input asp-for="Passenger.Address" class="form-control" />
+                        <span asp-validation-for="Passenger.Address" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Passenger.Phone" class="control-label">Phone<span class="star">*</span></label>
+                        <input asp-for="Passenger.Phone" class="form-control" />
+                        <span asp-validation-for="Passenger.Phone" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Passenger.Gender" class="control-label select-gender">Gender<span class="star">*</span></label>
+                        <select asp-for="Passenger.Gender" class="form-control">
+                            <option value="">-- Select Gender --</option>
+                            <option value="true">Male</option>
+                            <option value="false">Female</option>
+                        </select>
+                        <span asp-validation-for="Passenger.Gender" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Passenger.Age" class="control-label">Age<span class="star">*</span></label>
+                        <input asp-for="Passenger.Age" class="form-control" />
+                        <span asp-validation-for="Passenger.Age" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Passenger.CreditCardNumber" class="control-label">Credit Card Number<span class="star">*</span></label>
+                        <input asp-for="Passenger.CreditCardNumber" class="form-control" />
+                        <span asp-validation-for="Passenger.CreditCardNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <input type="submit" value="Submit" class="btn btn-primary w-100" />
+                    </div>
+                    <p class="fw-bold mt-4 pt-1 mb-0 p-custom">
+                        Already have an acount ? <a asp-action="Login" asp-controller="User"
+                                                    class="link-primary">Signin</a>
+                    </p>
+                </form>
+            </div>
+
+    </div>
+   
+</div>
+
+

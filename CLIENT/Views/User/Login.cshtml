@@ -1,0 +1,81 @@
+﻿@model CLIENT.DTO.User.AccountDTO
+
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/User/login.css" />
+
+<section class="background-radial-gradient overflow-hidden">
+
+        <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+            <div class="row gx-lg-5 align-items-center mb-5">
+                <div class="col-lg-6 mb-5 mb-lg-0" style="z-index: 10">
+                    <h1 class="caption-img" style="color: hsl(218, 81%, 95%)">
+                       Fly high, <br />
+                        <span style="color: hsl(218, 90%, 30%)">above the sky</span>
+                    </h1>
+                </div>
+
+                <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+                    <div class="card bg-glass">
+                        <div class="card-body">
+                            <form asp-action="Login" method="post">
+                                <div class="text-center">
+                                    <span class="logo">
+                                        <img src="https://imagestorage00.blob.core.windows.net/storageimage/logo_main.png" height="100" width="auto" />AR System
+                                    </span>
+                                </div>
+                                
+                                <h1 class="title">Account Log In</h1>
+                                <hr/>
+                                <div class="form-group mb-3">
+                                    <label asp-for="Email" class="control-label"></label>
+                                    <input asp-for="Email" class="form-control" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                                <div class="form-group mb-4">
+                                    <label asp-for="Password" class="control-label"></label>
+                                    <input asp-for="Password" class="form-control" type="password" />
+                                    <span asp-validation-for="Password" class="text-danger"></span>
+                                </div>
+                                <div asp-validation-summary="All" class="text-danger"></div>
+
+                                <div class="text-center text-lg-start mt-4 pt-2">
+                                    <button class="signin">Sign In</button>
+
+                                    <div class="d-flex justify-content-between ">
+                                        <p class="fw-bold mt-4 pt-1 mb-0 p-custom">
+                                            Don't have an account? <a asp-action="Register"
+                                                                      class="link-danger">Register</a>
+                                        </p>
+                                    <a asp-action="CheckEmail" class="link-primary fw-bold mt-4 pt-1 mb-0 p-custom">Forget Password?</a>
+                                    </div>
+                                </div>
+
+
+                                <div class="mt-3">
+                                    <p style="font-size: 20px; font-weight: bold;" class="p-custom">Or sign in with:</p>
+                                    <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-floating btn-custom-facebook">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </button>
+
+                                    <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-floating btn-custom-google">
+                                        <i class="fab fa-google"></i>
+                                    </button>
+
+                                    <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-floating btn-custom-twitter">
+                                        <i class="fab fa-twitter"></i>
+                                    </button>
+
+                                    <button type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-floating btn-custom-github">
+                                        <i class="fab fa-github"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>

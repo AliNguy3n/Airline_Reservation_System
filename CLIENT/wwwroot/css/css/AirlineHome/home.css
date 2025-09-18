@@ -1,0 +1,168 @@
+﻿﻿.container {
+    color: #1B3165;
+}
+
+.sidebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 65%;
+    padding: 20px 0;
+    margin: 0 auto;
+}
+
+    .sidebar button {
+        background-color: #E2E8F0;
+        flex: 1;
+        text-align: center;
+        color: #1B3165;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .sidebar button:hover {
+            background-color: #1B3165;
+            color: white
+        }
+
+        .sidebar button.active {
+            background-color: #fff;
+            color: #1B3165;
+        }
+
+.content {
+    width: 70%;
+    padding: 20px;
+    margin: 0 auto;
+}
+
+.icon {
+    font-size: 28px;
+}
+
+.title-support {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #1B3165;
+    margin: 10px 0;
+}
+
+.title-plan-trip {
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 500;
+    color: #1B3165;
+    margin: 10px 0;
+}
+
+
+/* Image */
+.card-img-top {
+    width: 7200px;
+    height: 480px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden; /* Ẩn phần thừa của hình ảnh nếu có */
+}
+
+/* Custom Card */
+.custom-card {
+    padding: 30px 0;
+    border-radius: 15px; /* Border radius cho toàn bộ thẻ card */
+    overflow: hidden; /* Ẩn phần thừa nếu có */
+    width: 300px; /* Chiều rộng là 400px */
+    height: 300px; /* Chiều cao là 400px */
+}
+
+.custom-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.custom-card-body {
+    padding: 10px;
+}
+
+.custom-card-title, .custom-card-text {
+    color: #1B3165;
+    font-weight: bold;
+}
+
+/* Subcription */
+
+/* Container bao quanh */
+
+.subscription-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-image: url('your-image-path.jpg'); /* Thay đổi đường dẫn ảnh */
+    background-size: cover;
+    background-position: center;
+    height: 300px; /* Chiều cao của container */
+    border-radius: 10px;
+    color: white;
+    width: 100%; /* Đảm bảo container chiếm toàn bộ chiều rộng */
+}
+
+/* Nội dung của subscription */
+.subscription-content {
+    max-width: 100%; /* Để nội dung không chiếm hết chiều rộng */
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5); /* Nền đen mờ để chữ dễ đọc */
+    border-radius: 10px;
+}
+
+    /* Tiêu đề và đoạn văn */
+    .subscription-content h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .subscription-content p {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+/* Form nhập email */
+.subscription-form {
+    display: flex;
+    gap: 10px;
+}
+
+    /* Input email */
+    .subscription-form input {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: none;
+        width: 70%;
+    }
+
+    /* Nút Subscribe */
+    .subscription-form button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+        /* Hover effect cho nút */
+        .subscription-form button:hover {
+            background-color: #0056b3;
+        }

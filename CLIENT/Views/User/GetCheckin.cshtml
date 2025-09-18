@@ -1,0 +1,113 @@
+﻿@model IEnumerable<CLIENT.Models.CheckinModel>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>GetCheckin</title>
+</head>
+<body>
+    @if (Model != null && Model.Any())
+    {
+        <div class="container">
+            <div class="custom-underline">
+                <h1 class="custom-underline-item">
+                    LOCATION
+                </h1>
+            </div>
+        </div>
+        @foreach (var locationGroup in Model.GroupBy(m => m.Location))
+        {
+            <div class="card-container">
+                <div class="card-item">
+                    <h1>@locationGroup.Key</h1>
+                    <button class="learn-more">
+                        <span class="circle" aria-hidden="true">
+                            <span class="icon arrow"></span>
+                        </span>
+                        <span class="button-text">View More</span>
+                    </button>
+                </div>
+
+                <div class="card-carousel">
+                    <button class="carousel-btn prev-btn">❮</button>
+                    <div class="card-wrapper">
+                        @foreach (var item in locationGroup)
+                        {
+                            <div class="card">
+                                <img src="@item.Image" />
+                                <div class="card__content">
+                                    <div class="title-emotion">
+                                        <p class="card__title">@item.Title</p>
+                                        @if (item.Emotion == "Happy")
+                                        {
+                                            <span class="emotion-icon">😊</span>
+                                        }
+                                        else if (item.Emotion == "Sad")
+                                        {
+                                            <span class="emotion-icon">😢</span>
+                                        }
+                                        else if (item.Emotion == "Angry")
+                                        {
+                                            <span class="emotion-icon">😠</span>
+                                        }
+                                        else if (item.Emotion == "Excited")
+                                        {
+                                            <span class="emotion-icon">😆</span>
+                                        }
+                                    </div>
+                                    <p class="card__description">@item.Description</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <button class="carousel-btn next-btn">❯</button>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No check-in data available.</p>
+    }
+</body>
+</html>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const carousels = document.querySelectorAll('.card-carousel');
+
+        carousels.forEach(carousel => {
+            const wrapper = carousel.querySelector('.card-wrapper');
+            const prevBtn = carousel.querySelector('.prev-btn');
+            const nextBtn = carousel.querySelector('.next-btn');
+
+            let currentIndex = 0;
+            const cardCount = wrapper.children.length;
+            const cardsPerPage = 4;
+
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCarousel();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < Math.ceil(cardCount / cardsPerPage) - 1) {
+                    currentIndex++;
+                    updateCarousel();
+                }
+            });
+
+            function updateCarousel() {
+                const offset = currentIndex * -100;
+                wrapper.style.transform = `translateX(${offset}%)`;
+            }
+        });
+    });
+</script>

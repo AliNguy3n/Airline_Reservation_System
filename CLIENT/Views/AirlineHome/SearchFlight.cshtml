@@ -1,0 +1,245 @@
+﻿@using CLIENT.DTO.FlightBooking;
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+    var checkinInfos = TempData["CheckinInfo"] as List<TicketInfoDTO>;
+}
+@foreach (var checkininfo in checkinInfos)
+{
+    @if (checkininfo.PaymentStatus == "Paid" && checkininfo.FDate >= DateOnly.FromDateTime(DateTime.Now))
+    {
+        <div class="d-flex justify-content-between" style="border: 1px solid #BCCCDC; padding: 30px; margin-bottom: 10px">
+            <div class="d-flex justify-content-between">
+
+                <div class="d-flex flex-column" style="width: 700px">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <span>Passenger</span>
+                            <h4 style="font-size: 25px;">@checkininfo.LastName @checkininfo.FirstName</h4>
+                        </div>
+                        <div>
+                            <span>Ticket Code</span>
+                            <h4 style="font-size: 25px;">@checkininfo.TicketNumber</h4>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <div class="d-flex flex-column">
+                            <span>Boarding Time</span>
+                            <h4 style="font-size: 25px;">@checkininfo.BoardingTime</h4>
+                        </div>
+
+                        <div class="d-flex flex-column">
+                            <span>Gate</span>
+                            <h4 style="font-size: 25px;">@checkininfo.Gate</h4>
+                        </div>
+
+                        <div class="d-flex flex-column">
+                            <span>Flight</span>
+                            <h4 style="font-size: 25px;">@checkininfo.FlightCode</h4>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <span>From</span>
+                            <h4 style="font-size: 25px;">@checkininfo.AirportCity</h4>
+                        </div>
+                        <div>
+                            <span>To</span>
+                            <h4 style="font-size: 25px;">@checkininfo.ArrivalAirportCity</h4>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <span>Seat Row</span>
+                            <h4 style="font-size: 25px;">@checkininfo.SeatRows</h4>
+                        </div>
+                        <div>
+                            <span>Seat Class</span>
+                            <h4 style="font-size: 25px;">@checkininfo.SeatClass</h4>
+                        </div>
+                        <div>
+                            <span>Seat Column</span>
+                            <h4 style="font-size: 25px;">@checkininfo.SeatColumns</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Di chuyển phần Status vào đây -->
+                <div class="d-flex flex-column justify-content-between" style="border-left: 1px dashed gray; margin-left: 20px; padding-left: 30px;">
+                    <div>
+                        <span>Status</span>
+                        <h4 style="font-size: 25px;">@checkininfo.PaymentStatus</h4>
+                    </div>
+                    <div style="width: 300px;">
+                        <h4>Cancel Reservation</h4>
+                        <hr />
+                        <form asp-action="Refund" asp-controller="AirlineHome" method="post">
+                            <input type="hidden" value="@checkininfo.TicketId" name="ticketId" />
+                            <button type="submit" class="btn btn-outline-warning">Refund</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+    else
+    {
+        if (checkininfo.PaymentStatus == "Refund")
+        {
+            <div class="d-flex justify-content-between" style="border: 1px solid #BCCCDC; padding: 30px; margin-bottom: 10px">
+                <div class="d-flex justify-content-between">
+
+                    <div class="d-flex flex-column" style="width: 700px">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <span>Passenger</span>
+                                <h4 style="font-size: 25px;">@checkininfo.LastName @checkininfo.FirstName</h4>
+                            </div>
+                            <div>
+                                <span>Ticket Code</span>
+                                <h4 style="font-size: 25px;">@checkininfo.TicketNumber</h4>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-column">
+                                <span>Boarding Time</span>
+                                <h4 style="font-size: 25px;">@checkininfo.BoardingTime</h4>
+                            </div>
+
+                            <div class="d-flex flex-column">
+                                <span>Gate</span>
+                                <h4 style="font-size: 25px;">@checkininfo.Gate</h4>
+                            </div>
+
+                            <div class="d-flex flex-column">
+                                <span>Flight</span>
+                                <h4 style="font-size: 25px;">@checkininfo.FlightCode</h4>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <span>From</span>
+                                <h4 style="font-size: 25px;">@checkininfo.AirportCity</h4>
+                            </div>
+                            <div>
+                                <span>To</span>
+                                <h4 style="font-size: 25px;">@checkininfo.ArrivalAirportCity</h4>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <span>Seat Row</span>
+                                <h4 style="font-size: 25px;">@checkininfo.SeatRows</h4>
+                            </div>
+                            <div>
+                                <span>Seat Class</span>
+                                <h4 style="font-size: 25px;">@checkininfo.SeatClass</h4>
+                            </div>
+                            <div>
+                                <span>Seat Column</span>
+                                <h4 style="font-size: 25px;">@checkininfo.SeatColumns</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Di chuyển phần Status vào đây -->
+                    <div class="d-flex flex-column justify-content-between" style="border-left: 1px dashed gray; margin-left: 20px; padding-left: 30px;">
+                        <div>
+                            <span>Status</span>
+                            <h4 style="font-size: 25px;">@checkininfo.PaymentStatus</h4>
+                        </div>
+                        <div style="width: 300px;">
+                            <h4>Ticket Status</h4>
+                            <hr />
+                            <h3 class="text-warning">REFUNDED</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        }
+        if (checkininfo.FDate < DateOnly.FromDateTime(DateTime.Now))
+        {
+            <div class="d-flex justify-content-between" style="border: 1px solid #BCCCDC; padding: 30px; margin-bottom: 10px">
+                <div class="d-flex justify-content-between">
+
+                    <div class="d-flex flex-column" style="width: 700px">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <span>Passenger</span>
+                                <h4 style="font-size: 25px;">@checkininfo.LastName @checkininfo.FirstName</h4>
+                            </div>
+                            <div>
+                                <span>Ticket Code</span>
+                                <h4 style="font-size: 25px;">@checkininfo.TicketNumber</h4>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <div class="d-flex flex-column">
+                                <span>Boarding Time</span>
+                                <h4 style="font-size: 25px;">@checkininfo.BoardingTime</h4>
+                            </div>
+
+                            <div class="d-flex flex-column">
+                                <span>Gate</span>
+                                <h4 style="font-size: 25px;">@checkininfo.Gate</h4>
+                            </div>
+
+                            <div class="d-flex flex-column">
+                                <span>Flight</span>
+                                <h4 style="font-size: 25px;">@checkininfo.FlightCode</h4>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <span>From</span>
+                                <h4 style="font-size: 25px;">@checkininfo.AirportCity</h4>
+                            </div>
+                            <div>
+                                <span>To</span>
+                                <h4 style="font-size: 25px;">@checkininfo.ArrivalAirportCity</h4>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <span>Seat Row</span>
+                                <h4 style="font-size: 25px;">@checkininfo.SeatRows</h4>
+                            </div>
+                            <div>
+                                <span>Seat Class</span>
+                                <h4 style="font-size: 25px;">@checkininfo.SeatClass</h4>
+                            </div>
+                            <div>
+                                <span>Seat Column</span>
+                                <h4 style="font-size: 25px;">@checkininfo.SeatColumns</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Di chuyển phần Status vào đây -->
+                    <div class="d-flex flex-column justify-content-between" style="border-left: 1px dashed gray; margin-left: 20px; padding-left: 30px;">
+                        <div>
+                            <span>Status</span>
+                            <h4 style="font-size: 25px;">@checkininfo.PaymentStatus</h4>
+                        </div>
+                        <div style="width: 300px;">
+                            <h4>Ticket Status</h4>
+                            <hr />
+                            <h3 class="text-danger">OVERTIME</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        }
+    }
+}

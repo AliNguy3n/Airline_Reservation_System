@@ -1,0 +1,65 @@
+﻿@model IEnumerable<CLIENT.DTO.Admin.TransactionDTO>
+
+@{
+    Layout = "~/Views/Layout/AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Transaction</title>
+</head>
+<body>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.TransactionId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Ticket.TicketNumber)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Ticket.PassengerId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.PaymentMethod)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Total)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Ticket.PaymentTime)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TransactionId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Ticket.TicketNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Ticket.PassengerId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaymentMethod)
+                    </td>
+                    <td>
+                        $@Html.DisplayFor(modelItem => item.Total)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Ticket.PaymentTime)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,282 @@
+﻿@model CLIENT.DTO.FlightBooking.FindFlightRequestDTO
+<form asp-controller="FlightBooking" asp-action="FindFlight" method="get">
+<<<<<<< HEAD
+    <div class="d-flex justify-content-start flex-wrap align-items-center flex-grow-1 ">
+=======
+    <div class="d-flex justify-content-start align-items-center flex-grow-1 ">
+>>>>>>> b5b9186 (Done-Latest)
+        <!-- Checkboxes -->
+
+        <div class="px-3">
+            <input type="radio" class="way-option" id="one_way" name="flightType" value="one_way">
+            <label for="one-way">One Way</label>
+        </div>
+        <div class="px-3">
+            <input type="radio" class="way-option" checked id="roundtrip" name="flightType" value="roundtrip">
+            <label for="roundtrip">Round Trip</label>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <div class="col-auto">
+                <label class="col-form-label px-3" for="passenger">Number of Passengers:</label>
+            </div>
+            <div class="col-md-3 col-lg-5 ">
+                <select id="passenger" name="passenger" class="form-control ">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5+</option>
+                </select>
+<<<<<<< HEAD
+            <span asp-validation-for="passenger" class="text-danger"></span>
+=======
+                <span asp-validation-for="passenger" class="text-danger"></span>
+>>>>>>> b5b9186 (Done-Latest)
+            </div>
+        </div>
+    </div>
+
+
+    <div class="d-flex flex-wrap flex-md-nowrap justify-content-between align-items-baseline flex-grow-1 mt-1">
+        <!-- Input for 'From' location -->
+        <div class="form-group px-sm-2 px-lg-3 flex-grow-1 w-100 w-md-auto">
+            <label for="departure">From:</label>
+            @* <input type="text" id="from" name="from" class="form-control" placeholder="Enter departure city"> *@
+            <select id="departure" name="departure" class="form-control ">
+                @if (ViewBag.listDeparture != null)
+                {
+                    foreach (var item in ViewBag.listDeparture)
+                    {
+                        <option value="@item">@item</option>
+                    }
+                }
+                else
+                {
+                    <option value="">No departure cities available</option>
+                }
+            </select>
+<<<<<<< HEAD
+            <span asp-validation-for="departure" id="validate-departure" class="text-danger"></span>
+=======
+            <span asp-validation-for="departure" class="text-danger"></span>
+>>>>>>> b5b9186 (Done-Latest)
+        </div>
+
+        <!-- Input for 'To' location -->
+        <div class="form-group pe-sm-2 pe-lg-3 p flex-grow-1 w-100 w-md-auto">
+            <label for="to">To:</label>
+            @* <input type="text" id="to" name="to" class="form-control" placeholder="Enter destination city"> *@
+            <select id="arrival" name="arrival" class="form-control ">
+                @if (@ViewBag.listArrival != null)
+                {
+                    @foreach (var item in ViewBag.listArrival)
+                    {
+                        <option value="@item">@item</option>
+                    }
+                }
+                else
+                {
+                    <option value="">No arrival cities available</option>
+                }
+            </select>
+<<<<<<< HEAD
+            <span asp-validation-for="arrival" id="validate-arrival" class="text-danger"></span>
+=======
+            <span asp-validation-for="arrival" class="text-danger"></span>
+>>>>>>> b5b9186 (Done-Latest)
+        </div>
+
+        <!-- Date picker for departure -->
+        <div class="form-group pe-sm-2 pe-lg-3 w-100 w-md-auto">
+            <label for="departureDate">Departure Date:</label>
+            <input type="date" id="departureDate" name="departureDate" class="form-control">
+<<<<<<< HEAD
+            <span asp-validation-for="departureDate" id="validate-dapartureDate" class="text-danger"></span>
+=======
+            <span asp-validation-for="departureDate" class="text-danger"></span>
+>>>>>>> b5b9186 (Done-Latest)
+        </div>
+
+        <!-- Date picker for arrival -->
+        <div class="form-group pe-sm-2 pe-lg-3 w-100 w-md-auto" id="return-date-container">
+            <label for="returnDate">Return Date:</label>
+            <input type="date" id="returnDate" name="returnDate" class="form-control">
+<<<<<<< HEAD
+            <span asp-validation-for="returnDate" id="validate-returnDate" class="text-danger"></span>
+=======
+            <span asp-validation-for="returnDate" class="text-danger"></span>
+>>>>>>> b5b9186 (Done-Latest)
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-group px-sm-2 px-lg-3 w-100 w-md-auto">
+            <label for="submit-button"></label>
+            <button type="submit" class="btn btn-primary w-100">Find Flights</button>
+        </div>
+        
+    </div>
+</form>
+<script>
+
+    const validateReturnDates = () => {
+        const departureDateInput = document.getElementById("departureDate");
+        const returnDateInput = document.getElementById("returnDate");
+<<<<<<< HEAD
+        const validatespan = document.getElementById("validate-returnDate");
+=======
+
+>>>>>>> b5b9186 (Done-Latest)
+        const oneWay = document.getElementById("one_way");
+        const roundTrip = document.getElementById("roundtrip");
+
+        const departureDate = departureDateInput.value ? new Date(departureDateInput.value) : null;
+        const returnDate = returnDateInput.value ? new Date(returnDateInput.value) : null;
+
+        const today = new Date();
+
+        // Đặt thời gian của ngày hiện tại về 0h để so sánh chính xác
+        today.setHours(0, 0, 0, 0);
+
+        let errors = [];
+        if (departureDate < today) {
+            errors.push("Departure date cannot be earlier than today.");
+        }
+
+        // Kiểm tra ngày về nếu chọn round-trip
+        if (roundTrip && roundTrip.checked) {
+            if (!returnDateInput.value) {
+                errors.push("Please select a return date.");
+            } else if (returnDate <= departureDate) {
+                errors.push("Return date must be later than the departure date.");
+            }
+        } else if (oneWay && oneWay.checked) {
+            if (returnDateInput) returnDateInput.value = ""; // Xóa ngày về nếu là one way
+        }
+
+        // Hiển thị lỗi nếu có
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+            validatespan.textContent = errors.join("\n");
+            return false;
+        }
+        return true;
+    };
+
+    const validateDepartureDates = () => {
+        const departureDateInput = document.getElementById("departureDate");
+<<<<<<< HEAD
+        const validatespan = document.getElementById("validate-departureDate");
+=======
+>>>>>>> b5b9186 (Done-Latest)
+        const departureDate = departureDateInput.value ? new Date(departureDateInput.value) : null;
+        const today = new Date();
+
+        today.setHours(0, 0, 0, 0); // Đặt thời gian về 0h để so sánh chính xác
+
+        let errors = [];
+
+        // Kiểm tra ngày đi
+        if (!departureDateInput.value) {
+            errors.push("Please select a departure date.");
+        } else if (departureDate < today) {
+            errors.push("Departure date cannot be earlier than today.");
+        }
+
+
+        // Hiển thị lỗi nếu có
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+<<<<<<< HEAD
+            validatespan.textContent= errors.join("\n");
+=======
+>>>>>>> b5b9186 (Done-Latest)
+            return false;
+        }
+        return true;
+    };
+
+    const validateLocation = () => {
+        const departure = document.getElementById("departure");
+        const arrival = document.getElementById("arrival");
+<<<<<<< HEAD
+        if (departure.value === "-- Select departure --") {
+            departure.value = "";
+        }
+        if (arrival.value === "-- Select arrival --"){
+            arrival.value = "";
+        }
+        const departurespan = document.getElementById("validate-departure");
+        const arrivalspan = document.getElementById("validate-arrival");
+=======
+
+>>>>>>> b5b9186 (Done-Latest)
+        let errors = [];
+
+        if (!departure || !arrival) {
+            errors.push("Missing form elements. Please check your HTML.");
+        }
+
+        if (departure && !departure.value) {
+            errors.push("Please select a departure location.");
+<<<<<<< HEAD
+            departurespan.textContent = "Please select a departure location.";
+        }
+        if (arrival && !arrival.value) {
+            errors.push("Please select an arrival location.");
+            arrivalspan.textContent = "Please select an arrival location.";
+        }
+
+        if (errors.length > 0) {
+            alert(errors.join("\n"));            
+=======
+        }
+        if (arrival && !arrival.value) {
+            errors.push("Please select an arrival location.");
+        }
+
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+>>>>>>> b5b9186 (Done-Latest)
+            return false;
+        }
+
+        return true;
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const departureDateInput = document.getElementById("departureDate");
+        const returnDateInput = document.getElementById("returnDate");
+        const form = document.querySelector("form");
+
+        // Gắn sự kiện validate khi thay đổi ngày
+        if (departureDateInput) {
+            departureDateInput.addEventListener("change", validateDepartureDates);
+        }
+        if (returnDateInput) {
+            returnDateInput.addEventListener("change", validateReturnDates);
+        }
+
+        // Gắn sự kiện validate khi submit form
+        if (form) {
+            form.addEventListener("submit", function (event) {
+                const isDepartureDateValid = validateDepartureDates();
+                const isReturnDateValid = validateReturnDates();
+
+                const isLocationValid = validateLocation();
+
+                // Chỉ ngăn gửi form nếu bất kỳ kiểm tra nào không hợp lệ
+<<<<<<< HEAD
+                if (!isDepartureDateValid|| !isReturnDateValid || !isLocationValid) {
+=======
+                if (!isDepartureDateValid || !isReturnDateValid || !isLocationValid) {
+>>>>>>> b5b9186 (Done-Latest)
+                    event.preventDefault(); // Ngăn việc gửi form nếu không hợp lệ
+                }
+            });
+        }
+    });
+</script>
+
+
+

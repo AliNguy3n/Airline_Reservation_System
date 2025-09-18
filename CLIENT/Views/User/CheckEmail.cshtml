@@ -1,0 +1,34 @@
+﻿@model CLIENT.DTO.User.AccountDTO
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>CheckEmail</title>
+</head>
+<body>
+    @using (Html.BeginForm("CheckEmail", "User", FormMethod.Post))
+    {
+        <div class="row d-flex justify-content-center align-items-center">
+            <div class="col-md-4">
+                <h2 class="text-center mb-4">Forget Pasword</h2>
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" type="email" class="form-control" id="Email" placeholder="Enter your email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="d-flex justify-content-center mt-5">
+                    <button type="submit" class="btn btn-primary">Continute</button>
+                </div>
+
+            </div>
+        </div>
+
+
+    }
+</body>
+</html>

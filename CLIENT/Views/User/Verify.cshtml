@@ -1,0 +1,39 @@
+﻿
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Verify</title>
+    <style>
+        .custom-btn {
+            background-color: white;
+            color: #007BFF; /* Màu viền và chữ */
+            font-weight: bold;
+            border: 2px solid #007BFF;
+            padding: 10px 20px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .custom-btn:hover {
+            background-color: #007BFF;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="text-center mt-5">
+        <p>You have successfully activated your email. 
+            Please return to the login page to sign in.</p>
+    </div>
+    <div class="text-center mt-3">
+        <a href="@Url.Action("Login","User")" class="custom-btn">Continue to Sign In</a>
+    </div>
+</body>
+</html>

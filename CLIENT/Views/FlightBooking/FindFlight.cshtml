@@ -1,0 +1,1057 @@
+﻿@model IEnumerable<CLIENT.DTO.FlightBooking.FlightBookingDTO>;
+
+@{
+    ViewData["Title"] = "FindFlight";
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+@section BookingStyle {
+    <link rel="stylesheet" href="~/css/FlightBooking/booking.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cdbootstrap/css/cdb.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/devwares-stepper@1.0.0/dist/stepper.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/cdbootstrap/js/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cdbootstrap/js/cdb.min.js"></script>
+}
+<style>
+    .background_image {
+        position: relative;
+<<<<<<< HEAD
+        z-index: 0; 
+=======
+        z-index: 0;
+>>>>>>> b5b9186 (Done-Latest)
+    }
+
+        .background_image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70%;
+            height: 100%;
+<<<<<<< HEAD
+            background-image: url("/publicresource/img/logo_main.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05; 
+            z-index: -1; 
+=======
+            background-image: url("https://imagestorage00.blob.core.windows.net/storageimage/logo_main.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05;
+            z-index: -1;
+>>>>>>> b5b9186 (Done-Latest)
+        }
+</style>
+
+<div>
+    <div class="stepper" id="stepper">
+        <div class="steps-container">
+            <div class="steps">
+                <div class="step" icon="fa-solid fa-plane-departure" id="1">
+                    <div class="step-title">
+                        <span class="step-number">01</span>
+                        <div class="step-text" id="step-1-title">Choose your Departure Flight:</div>
+                    </div>
+                </div>
+                <div class="step" icon="fa-solid fa-chair" id="2">
+                    <div class="step-title">
+                        <span class="step-number">02</span>
+                        <div class="step-text">Choose Your Seat:</div>
+                    </div>
+                </div>
+                @if (ViewBag.flightType == "roundtrip")
+                {
+                    <div class="step" icon="fa-solid fa-plane-departure" id="3">
+                        <div class="step-title">
+                            <span class="step-number">03</span>
+                            <div class="step-text" id="step-3-title">Choose your Return Flight:</div>
+                        </div>
+                    </div>
+                    <div class="step" icon="fa-solid fa-chair" id="4">
+                        <div class="step-title">
+                            <span class="step-number">04</span>
+                            <div class="step-text">Choose Your Seat:</div>
+                        </div>
+                    </div>
+
+                }
+
+
+                <div class="step" icon="fa-solid fa-mug-saucer" id="5">
+                    <div class="step-title">
+                        @if (ViewBag.flightType == "roundtrip")
+                        {
+                            <span class="step-number">05</span>
+                        }
+                        else
+                        {
+                            <span class="step-number">03</span>
+                        }
+                        <div class="step-text">Choose options:</div>
+                    </div>
+                </div>
+                @* <div class="step" icon="fa-solid fa-info" id="6" onclick="savePassengerInfo(@ViewBag.PassengerCounts, 'departure');">
+                <div class="step-title">
+                @if (ViewBag.flightType == "roundtrip")
+                {
+                <span class="step-number">06</span>
+                }
+                else
+                {
+                <span class="step-number">04</span>
+                }
+                <div class="step-text">Passenger Information:</div>
+                </div>
+                </div>
+                <div class="step" icon="fa fa-check" id="7">
+                <div class="step-title">
+                @if (ViewBag.flightType == "roundtrip")
+                {
+                <span class="step-number">07</span>
+                }
+                else
+                {
+                <span class="step-number">05</span>
+                }
+
+                <div class="step-text">Pay:</div>
+                </div>
+                </div> *@
+            </div>
+        </div>
+        <div class="stepper-content-container">
+            <div class="stepper-content fade-in" stepper-label="1">
+                <div class="w-100 h-100">
+                    <div class="my-0 mx-auto">
+                        <div class=" d-flex flex-column justify-content-center align-items-center">
+                            <div class="text-center pt-20 pe-0 pb-10 ps-0 fw-bold">
+                                <h4>Select your Departure Flight:</h4>
+                            </div>
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <button class="btn btn-primary ms-auto " style="border-radius:8px;"
+                                        onclick="stepper.navigate('2')">
+                                    Next
+                                </button>
+                            </div>
+
+                            @* Phần thực hiện Step 1: *@
+                            <div class="d-flex justify-content-center w-100">
+                                <div class="col-md-11">
+                                    @if (Model != null && Model.Any())
+                                    {
+                                        @foreach (var item in Model)
+                                        {
+                                            if (item.FromAirport1 == ViewBag.departure)
+                                            {
+                                                <div class="row mt-3 background_image">
+                                                    <div class="col-auto col-lg-5 acordion p-0 ticket-dot border border-end-0 flex-fill" style="border-radius:12px;border-right: 1px dashed #ced4da !important;">
+                                                        <div class="row justify-content-around">
+                                                            <div class="col-auto px-4 pt-4">
+                                                                <div class="col">
+                                                                    <h6>@item.FromAirport1</h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <h6>@item.BoadingTime1</h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <p>@item.FromCountry1</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3 col-xxl-auto pt-4">
+                                                                <class class="row align-content-center align-items-center h-100">
+                                                                    <i class="fa-solid fa-plane text-center mb-1 rotate-45"></i>
+                                                                    <p class="mb-0 text-center">@item.FlightName1</p>
+                                                                    <hr class="border border-secondary border-0 opacity-50">
+                                                                    <p class="mb-0 text-center">@($"{item.EstimatedTime1.Hour}H {item.EstimatedTime1.Minute}M")</p>
+                                                                </class>
+                                                            </div>
+                                                            <div class="col-auto px-4 pt-4">
+                                                                <div class="col">
+                                                                    <h6>@item.ToAirport1</h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <h6>
+                                                                        @{
+                                                                            var totalTime = item.BoadingTime1.Add(item.EstimatedTime1.ToTimeSpan());
+                                                                        }
+                                                                        @totalTime.ToString("HH:mm:tt")
+                                                                    </h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <p>@item.ToCountry1</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        @if (item.ScheduleId2 != null)
+                                                        {
+                                                            <div class="row justify-content-around">
+                                                                <div class="col-auto px-4 pt-4">
+                                                                    <div class="col">
+                                                                        <h6>@item.FromAirport2</h6>
+                                                                    </div>
+                                                                    <div class="col">
+                                                                        <h6>@item.BoadingTime2</h6>
+                                                                    </div>
+                                                                    <div class="col">
+                                                                        <p>Country</p>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-auto pt-4">
+                                                                    <class class="row align-content-center align-items-center h-100">
+                                                                        <i class="fa-solid fa-plane text-center mb-1 rotate-45"></i>
+                                                                        <p class="mb-0 text-center">@item.FlightName2</p>
+                                                                        <hr class="border border-secondary border-0 opacity-50">
+                                                                        <p class="mb-0 text-center">
+                                                                            @($"{item.EstimatedTime2.Hour}H {item.EstimatedTime2.Minute}M")
+                                                                        </p>
+                                                                    </class>
+                                                                </div>
+                                                                <div class="col-auto px-4 pt-4">
+                                                                    <div class="col">
+                                                                        <h6>@item.ToAirport2</h6>
+                                                                    </div>
+                                                                    <div class="col">
+                                                                        <h6>
+                                                                            @{
+                                                                                var totalTime2 = item.BoadingTime2.Add(item.EstimatedTime2.ToTimeSpan());
+                                                                            }
+                                                                            @totalTime.ToString("HH:mm:tt")
+                                                                        </h6>
+                                                                    </div>
+                                                                    <div class="col">
+                                                                        <p>Country</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+
+                                                        <div class="row m-1 border border-0">
+                                                            <div class="accordion-item border border-0 p-0">
+                                                                <h2 class="accordion-header">
+                                                                    <button class="accordion-button collapsed bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#collapseItem@($"{item.ScheduleId1}")" aria-expanded="true" aria-controls="collapseItem@($"{item.ScheduleId1}")">
+                                                                        Details information
+                                                                    </button>
+                                                                </h2>
+                                                                <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                                    <div class="accordion-body">
+                                                                        <p>Flight Name: @item.FlightName1</p>
+                                                                        <p>Total Duration: @($"{item.EstimatedTime1.Hour}Hours {item.EstimatedTime1.Minute}Minutes")</p>
+                                                                        <p>Aircraft: @item.AircraftGeneric1</p>
+                                                                        <p>@item.FromCity1, @item.FromCountry1 - @item.ToCity1, @item.ToCountry1</p>
+                                                                    </div>
+                                                                </div>
+                                                                @if (item.ScheduleId2 != null)
+                                                                {
+                                                                    <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                                        <div class="accordion-body">
+                                                                            <p>Flight Name: @item.FlightName2</p>
+                                                                            <p>Total Duration: @($"{item.EstimatedTime2.Hour}Hours {item.EstimatedTime2.Minute}Minutes")</p>
+                                                                            <p>Aircraft: @item.AircraftGeneric2</p>
+                                                                            <p>@item.FromCity2, @item.FromCountry2 - @item.ToCity2, @item.ToCountry2</p>
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+
+
+                                                    </div>
+                                                    <div class="border border-1 col-auto col-lg-7 flex-fill" style="border-radius:12px;border-left: 1px dashed #ced4da !important;">
+                                                        <div class="d-flex flex-grow-1">
+                                                            <div class="col brcl-economy p-0 ">
+                                                                <button class="w-100 h-100 border-0 bg-transparent " onclick="showToast('@item.FlightName1'),saveScheduleInfo('@item.ScheduleId1','@item.ScheduleId2','@item.FlightName1','@item.FlightName2','departure',@ViewBag.PassengerCounts)">
+
+                                                                    <div class="mt-lg-3">
+                                                                        <i class="fa-solid fa-ticket text-primary fs-4 mx-1"></i>
+                                                                        <h4>Economy</h4>
+                                                                    </div>
+                                                                    <div>
+                                                                        <span>From</span>
+                                                                    </div><div>
+                                                                        <h4>$@item.EconomyRate</h4>
+                                                                    </div>
+                                                                    <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                                        <div class="accordion-body">
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Check 1 bag free</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Hand 1 bag free</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Choose a Main Cabin seat</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Changes allowed</span>
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </button>
+                                                            </div>
+
+                                                            <div class="col brcl-premium p-0 ">
+                                                                <button class="w-100 h-100 border-0 bg-transparent"
+                                                                        onclick="showToast('@item.FlightName1'),saveScheduleInfo(@item.ScheduleId1,'@item.ScheduleId2','@item.FlightName1','@item.FlightName2','departure',@ViewBag.PassengerCounts)">
+                                                                    <div class="mt-lg-3">
+                                                                        <i class="fa-solid fa-ticket text-success fs-4 mx-1"></i>
+                                                                        <h4>Premium</h4>
+                                                                    </div>
+                                                                    <div>
+                                                                        <span>From</span>
+                                                                    </div><div>
+                                                                        <h4>$@item.PremiumRate</h4>
+                                                                    </div>
+
+                                                                    <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                                        <div class="accordion-body">
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Savour delicious meals</span>
+                                                                            </div>
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Check 2 bag free</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Hand 1 bag free</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Choose a wider seat with more legroom</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Changes allowed</span>
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </button>
+                                                            </div>
+                                                            <div class="col brcl-bussines p-0 " style="border-radius:0 12px 0 0">
+                                                                <button class="w-100 h-100 border-0 bg-transparent" onclick="showToast('@item.FlightName1'),saveScheduleInfo(@item.ScheduleId1,'@item.ScheduleId2','@item.FlightName1','@item.FlightName2','departure',@ViewBag.PassengerCounts)">
+                                                                    <div class="mt-lg-3">
+                                                                        <i class="fa-solid fa-ticket text-warning fs-4 mx-1"></i>
+                                                                        <h4>Bussines</h4>
+                                                                    </div>
+                                                                    <div>
+                                                                        <span>From</span>
+                                                                    </div><div>
+                                                                        <h4>$@item.BusinessRate</h4>
+                                                                    </div>
+
+                                                                    <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                                        <div class="accordion-body">
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Fine dining in the sky</span>
+                                                                            </div>
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Check 2 bag free</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Hand 1 bag free</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Choose a wider seat with more legroom</span>
+                                                                            </div>
+
+                                                                            <div class="d-flex justify-content-start">
+                                                                                <i class="fa-solid fa-check text-success me-2"></i>
+                                                                                <span class="text-start">Changes allowed</span>
+                                                                            </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <h4 class="text-danger">No flights matching your requirements were found.</h4>
+                                    }
+
+<<<<<<< HEAD
+                                    
+=======
+
+>>>>>>> b5b9186 (Done-Latest)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-content fade-in" stepper-label="2">
+                <div class="w-100 h-100">
+                    <div class="my-0 mx-auto">
+
+                        <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="text-center fw-bold">
+                                <h4>Seat options</h4>
+                            </div>
+
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('1')">
+                                    Previous
+                                </button>
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('@(ViewBag.flightType == "one_way" ? "5" : "3")')">
+                                    Next
+                                </button>
+                            </div>
+
+                            @* Phần thực hiện Step 2: *@
+                            <div class="d-flex align-items-start">
+                                <div style="max-width: 800px;position:relative; overflow: hidden;" id="seat-status-container">
+                                    <h4 class="text-danger ms-3 text-center">Please select a flight before choosing a seat.</h4>
+                                    <img src="/publicresource/img/imgSeatMap.png" alt="Alternate Text" style="width:100%; opacity:50%;" />
+
+
+                                </div>
+                                <div class="w-auto">
+                                    @for (var i = 1; i <= ViewBag.PassengerCounts; i++)
+                                    {
+                                        <div class="input-group  mt-3 w-auto flex-nowrap">
+                                            <span class="input-group-text" id="inputGroup-seat-for-passenger@($"{i}")">Passenger @i:</span>
+                                            <input class="form-control" type="text" disabled id="form-seat-departure-for-passenger@($"{i}")" aria-label="Sizing example input" aria-describedby="inputGroup-seat-for-passenger@($"{i}")">
+
+                                        </div>
+                                    }
+
+
+                                    <div class="mt-4">
+                                        <input type="checkbox" class="btn-check" disabled style="" id="btncheckexpamle1" autocomplete="off">
+                                        <label class="btn btn-outline-primary p-0 p-md-1 " style="" for="btncheckexpamle1">1A</label>
+                                        <span class="fs-4 text-secondary">Available seat</span>
+                                    </div>
+                                    <div class="mt-4">
+                                        <input type="checkbox" class="btn-check" disabled style="" id="btncheckexpamle2" autocomplete="off">
+                                        <label class="btn btn-outline-danger p-0 p-md-1 " style="" for="btncheckexpamle2">2F</label>
+                                        <span class="fs-4 text-secondary">Booked seat</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-content fade-in" stepper-label="3">
+                <div class="w-100 h-100">
+                    <div class="my-0 mx-auto">
+                        <div class=" d-flex flex-column justify-content-center align-items-center">
+                            <div class="text-center pt-20 pe-0 pb-10 ps-0 fw-bold">
+                                <h4>Select your Return Flight:</h4>
+                            </div>
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('2')">
+                                    Previous
+                                </button>
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('4')">
+                                    Next
+                                </button>
+                            </div>
+
+                            @* Phần thực hiện Step 3: *@
+                            <div class="d-flex justify-content-center w-100">
+                                <div class="col-md-11">
+                                    @foreach (var item in Model)
+                                    {
+                                        if (item.FromAirport1 == ViewBag.arrival)
+                                        {
+                                            <div class="border border-1 row mt-3 background_image" style="border-radius:12px">
+                                                <div class="col-5 acordion p-0 ticket-dot">
+                                                    <div class="row justify-content-around">
+                                                        <div class="col-auto px-4 pt-4">
+                                                            <div class="col">
+                                                                <h6>@item.FromAirport1</h6>
+                                                            </div>
+                                                            <div class="col">
+                                                                <h6>@item.BoadingTime1</h6>
+                                                            </div>
+                                                            <div class="col">
+                                                                <p>@item.FromCountry1</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-auto pt-4">
+                                                            <class class="row align-content-center align-items-center h-100">
+                                                                <i class="fa-solid fa-plane text-center mb-1 rotate-45"></i>
+                                                                <p class="mb-0 text-center">@item.FlightName1</p>
+                                                                <hr class="border border-secondary border-0 opacity-50">
+                                                                <p class="mb-0 text-center">@($"{item.EstimatedTime1.Hour}H {item.EstimatedTime1.Minute}M")</p>
+                                                            </class>
+                                                        </div>
+                                                        <div class="col-auto px-4 pt-4">
+                                                            <div class="col">
+                                                                <h6>@item.ToAirport1</h6>
+                                                            </div>
+                                                            <div class="col">
+                                                                <h6>
+                                                                    @{
+                                                                        var totalTime = item.BoadingTime1.Add(item.EstimatedTime1.ToTimeSpan());
+                                                                    }
+                                                                    @totalTime.ToString("HH:mm:tt")
+                                                                </h6>
+                                                            </div>
+                                                            <div class="col">
+                                                                <p>Country</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    @if (item.ScheduleId2 != null)
+                                                    {
+                                                        <div class="row justify-content-around">
+                                                            <div class="col-auto px-4 pt-4">
+                                                                <div class="col">
+                                                                    <h6>@item.FromAirport2</h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <h6>@item.BoadingTime2</h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <p>Country</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-auto pt-4">
+                                                                <class class="row align-content-center align-items-center h-100">
+                                                                    <i class="fa-solid fa-plane text-center mb-1 rotate-45"></i>
+                                                                    <p class="mb-0 text-center">@item.FlightName2</p>
+                                                                    <hr class="border border-secondary border-0 opacity-50">
+                                                                    <p class="mb-0 text-center">@($"{item.EstimatedTime2.Hour}H {item.EstimatedTime2.Minute}M")</p>
+                                                                </class>
+                                                            </div>
+                                                            <div class="col-auto px-4 pt-4">
+                                                                <div class="col">
+                                                                    <h6>@item.ToAirport2</h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <h6>
+                                                                        @{
+                                                                            var totalTime2 = item.BoadingTime2.Add(item.EstimatedTime2.ToTimeSpan());
+                                                                        }
+                                                                        @totalTime.ToString("HH:mm:tt")
+                                                                    </h6>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <p>Country</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+
+                                                    <div class="row m-1 border border-0">
+                                                        <div class="accordion-item border border-0 p-0">
+                                                            <h2 class="accordion-header">
+                                                                <button class="accordion-button collapsed bg-transparent" type="button" data-bs-toggle="collapse" data-bs-target="#collapseItem@($"{item.ScheduleId1}")" aria-expanded="true" aria-controls="collapseItem@($"{item.ScheduleId1}")">
+                                                                    Details information
+                                                                </button>
+                                                            </h2>
+                                                            <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                                <div class="accordion-body">
+                                                                    <p>Flight Name: @item.FlightName1</p>
+                                                                    <p>Total Duration: @($"{item.EstimatedTime1.Hour}Hours {item.EstimatedTime1.Minute}Minutes")</p>
+                                                                    <p>Aircraft: @item.AircraftGeneric1</p>
+                                                                    <p>@item.FromCity1, @item.FromCountry1 - @item.ToCity1, @item.ToCountry1</p>
+                                                                </div>
+                                                            </div>
+                                                            @if (item.ScheduleId2 != null)
+                                                            {
+                                                                <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                                    <div class="accordion-body">
+                                                                        <p>Flight Name: @item.FlightName2</p>
+                                                                        <p>Total Duration: @($"{item.EstimatedTime2.Hour}Hours {item.EstimatedTime2.Minute}Minutes")</p>
+                                                                        <p>Aircraft: @item.AircraftGeneric2</p>
+                                                                        <p>@item.FromCity2, @item.FromCountry2 - @item.ToCity2, @item.ToCountry2</p>
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                                <div class="col brcl-economy p-0 border-top border-4 border-primary">
+                                                    <button class="w-100 h-100 border-0 bg-transparent " onclick="showToast('@item.FlightName1'),saveScheduleReturnInfo(@item.ScheduleId1,'@item.ScheduleId2','@item.FlightName1','@item.FlightName2', 'return' ,@ViewBag.PassengerCounts)">
+
+                                                        <div>
+                                                            <i class="fa-solid fa-ticket text-primary fs-4 mx-1"></i>
+                                                            <h4>Economy</h4>
+                                                        </div>
+                                                        <div>
+                                                            <span>From</span>
+                                                        </div><div>
+                                                            <h4>$@item.EconomyRate</h4>
+                                                        </div>
+                                                        <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                            <div class="accordion-body">
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Check 1 bag free</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Hand 1 bag free</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Choose a Main Cabin seat</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Changes allowed</span>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                </div>
+
+                                                <div class="col brcl-premium p-0 border-top border-4 border-primary">
+                                                    <button class="w-100 h-100 border-0 bg-transparent" onclick="showToast('@item.FlightName1'),saveScheduleReturnInfo(@item.ScheduleId1,'@item.ScheduleId2','@item.FlightName1','@item.FlightName2', 'return' ,@ViewBag.PassengerCounts)">
+                                                        <div>
+                                                            <i class="fa-solid fa-ticket text-success fs-4 mx-1"></i>
+                                                            <h4>Premium</h4>
+                                                        </div>
+                                                        <div>
+                                                            <span>From</span>
+                                                        </div><div>
+                                                            <h4>$@item.PremiumRate</h4>
+                                                        </div>
+
+                                                        <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                            <div class="accordion-body">
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Savour delicious meals</span>
+                                                                </div>
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Check 2 bag free</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Hand 1 bag free</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Choose a wider seat with more legroom</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Changes allowed</span>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                </div>
+                                                <div class="col brcl-bussines p-0 ctborder-r-8 border-top border-4 border-primary" style="border-radius:0 12px 0 0">
+                                                    <button class="w-100 h-100 border-0 bg-transparent" onclick="showToast('@item.FlightName1'),saveScheduleReturnInfo(@item.ScheduleId1,'@item.ScheduleId2','@item.FlightName1','@item.FlightName2', 'return' ,@ViewBag.PassengerCounts)">
+                                                        <div class="">
+                                                            <i class="fa-solid fa-ticket text-warning fs-4 mx-1"></i>
+                                                            <h4>Bussines</h4>
+                                                        </div>
+                                                        <div>
+                                                            <span>From</span>
+                                                        </div>
+                                                        <div>
+                                                            <h4>$@item.BusinessRate</h4>
+                                                        </div>
+
+                                                        <div id="collapseItem@($"{item.ScheduleId1}")" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+                                                            <div class="accordion-body">
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Fine dining in the sky</span>
+                                                                </div>
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Check 2 bag free</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Hand 1 bag free</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Choose a wider seat with more legroom</span>
+                                                                </div>
+
+                                                                <div class="d-flex justify-content-start">
+                                                                    <i class="fa-solid fa-check text-success me-2"></i>
+                                                                    <span class="text-start">Changes allowed</span>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                </div>
+
+                                            </div>
+                                        }
+
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-content fade-in" stepper-label="4">
+                <div class="w-100 h-100">
+                    <div class="my-0 mx-auto">
+
+                        <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="text-center fw-bold">
+                                <h4>Seat Return Flight options</h4>
+                            </div>
+
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('3')">
+                                    Previous
+                                </button>
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('5')">
+                                    Next
+                                </button>
+                            </div>
+
+                            @* Phần thực hiện Step 4: *@
+                            <div class="d-flex align-items-start">
+                                <div style="max-width: 800px;position:relative; overflow: hidden;" id="return-seat-status-container">
+                                    <h4 class="text-danger ms-3 text-center">Please select a flight before choosing a seat.</h4>
+                                    <img src="/publicresource/img/imgSeatMap.png" alt="Alternate Text" style="width:100%; opacity:50%;" />
+
+
+                                </div>
+                                <div class="w-auto">
+                                    @for (var i = 1; i <= ViewBag.PassengerCounts; i++)
+                                    {
+                                        <div class="input-group  mt-3 w-auto flex-nowrap">
+                                            <span class="input-group-text" id="inputGroup-seat-for-passenger@($"{i}")">Passenger @i:</span>
+                                            <input class="form-control" type="text" disabled id="form-seat-return-for-passenger@($"{i}")" aria-label="Sizing example input" aria-describedby="inputGroup-seat-for-passenger@($"{i}")">
+
+                                        </div>
+                                    }
+
+
+                                    <div class="mt-4">
+                                        <input type="checkbox" class="btn-check" disabled style="" id="btncheckexpamle1" autocomplete="off">
+                                        <label class="btn btn-outline-primary p-0 p-md-1 " style="" for="btncheckexpamle1">1A</label>
+                                        <span class="fs-4 text-secondary">Available seat</span>
+                                    </div>
+                                    <div class="mt-4">
+                                        <input type="checkbox" class="btn-check" disabled style="" id="btncheckexpamle2" autocomplete="off">
+                                        <label class="btn btn-outline-danger p-0 p-md-1 " style="" for="btncheckexpamle2">2F</label>
+                                        <span class="fs-4 text-secondary">Booked seat</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-content fade-in" stepper-label="5">
+                <div class="w-100 h-100">
+                    <div class="my-0 mx-auto">
+
+                        <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="text-center fw-bold">
+                                <h4>Passenger Informations</h4>
+                            </div>
+
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('@(ViewBag.flightType == "one_way" ? "2" : "4")')">
+                                    Previous
+                                </button>
+                                <a asp-action="PassengerInfoForFlight" asp-route-passengerCounts="@ViewBag.PassengerCounts">
+                                    <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="savePassengerInfo(@ViewBag.PassengerCounts); stepper.navigate('6')">
+                                        Next
+                                    </button>
+                                </a>
+                            </div>
+
+                            @* Phần thực hiện Step 5: *@
+                            <div class="d-flex flex-row  w-100 flex-wrap mt-5">
+                                <div class="p-10 d-flex flex-column align-items-start col-auto col-lg-5 me-3">
+                                    @for (int i = 1; i <= ViewBag.PassengerCounts; i++)
+                                    {
+                                        <div class="row justify-content-start">
+                                            <h4>Passenger @i:</h4>
+
+                                            <div class="my-3 d-flex justify-content-between align-items-end">
+
+                                                <label for="PassengerBaggage@($"{i}")" class="form-label my-1">
+                                                    <i class="fa-solid fa-person-walking-luggage fs-3 mx-1 text-secondary"></i>
+                                                </label>
+                                                <select class="form-select mx-3" aria-label="Passenger Baggage" aria-describedby="PassengerBaggage@($"{i}")">
+                                                    <option selected>Checked Bag (23kg for each): </option>
+                                                    <option value="1">1</option>
+                                                    <option value="2">2</option>
+                                                    <option value="3">3</option>
+
+                                                </select>
+                                            </div>
+
+                                            <div class="my-3 d-flex justify-content-between align-items-end">
+                                                <label for="PassengerMeal" class="form-label my-1">
+                                                    <i class="fa-solid fa-utensils fs-3 mx-1 text-secondary"></i>
+                                                </label>
+                                                <div class="form-check form-check-inline mx-3">
+                                                    <input class="form-check-input " type="radio" name="PassengerDinner@($"{i}")" id="PassengerDinnerEco@($"{i}")" value="No meal selected">
+                                                    <label class="form-check-label" for="PassengerDinnerEco@($"{i}")">No meal selected</label>
+                                                </div>
+
+                                                <div class="form-check form-check-inline mx-3">
+                                                    <input class="form-check-input " type="radio" checked name="PassengerDinner@($"{i}")" id="PassengerDinnerPremium@($"{i}")" value="Premium meal">
+                                                    <label class="form-check-label" for="PassengerDinnerPremium@($"{i}")">Premium meal</label>
+                                                </div>
+
+                                                <div class="form-check form-check-inline mx-3">
+                                                    <input class="form-check-input " type="radio" name="PassengerDinner@($"{i}")" id="PassengerDinnerBussines@($"{i}")" value="Business meal">
+                                                    <label class="form-check-label" for="PassengerDinnerBussines@($"{i}")">Business meal</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="my-3 d-flex justify-content-between align-items-end">
+                                                <label for="formGroupPassengerMeal" class="form-label my-1">
+                                                    <i class="fa-solid fa-couch fs-3 mx-1 text-secondary"></i>
+                                                </label>
+                                                <div class="form-check form-check-inline mx-3">
+                                                    <input class="form-check-input " type="radio" name="PassengerLounge@($"{i}")" id="PassengerLoungeNon@($"{i}")" value="No Lounge selected">
+                                                    <label class="form-check-label" for="formGroupPassengerLoungeNon@($"{i}")">No Lounge selected</label>
+                                                </div>
+
+                                                <div class="form-check form-check-inline mx-3">
+                                                    <input class="form-check-input " type="radio" checked name="PassengerLounge@($"{i}")" id="PassengerLoungeAccess@($"{i}")" value="Lounge Access">
+                                                    <label class="form-check-label" for="PassengerLoungeAccess@($"{i}")">Lounge Access</label>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="col-auto col-lg-6">
+                                    <h4><span id="anchor3"></span><span id="anchor3"></span>Regulations on the weight and size of prepaid baggage</h4>
+                                    <p>Prepaid baggage must follow the standard piece regulations in terms of size and weight as follows:</p>
+                                    <ul>
+                                        <li>The maximum weight of a standard piece is 23kg.</li>
+                                        <li>The maximum total three dimensions of a standard piece is158cm.</li>
+                                    </ul>
+
+                                    <p><img alt="Size of VNA prepaid baggage." src="/publicresource/img/Kich-thuoc-hanh-ly-tra-truoc.webp"></p>
+                                    <p>When checking in at the airport, if the actual weight or size of checked baggage exceeds the Regulations on free checked baggage</a> and prepaid baggage purchased shall cover the excess baggage.</p>
+                                    <p><strong>Notes:</strong></p>
+                                    <ul>
+                                        <li>Prepaid baggage applies to tickets of Vietnam Airlines (738) operated by Vietnam Airlines or Pacific Airlines (except for flights operated using ATR 72 aircraft).</li>
+                                        <li>Prepaid baggage must be purchased&nbsp;at least 03 hours before departure.</li>
+                                        <li>Prepaid baggage is allowed to change to a new travel date/ itinerary with equal or higher cost.&nbsp;The change must be made at least 03 hours before the departure time of the new flight segment.</li>
+                                        <li>Prepaid baggage cannot be endorsed, refunded, or exchanged for other services or tickets.</li>
+                                        <li>Completely&nbsp;unused prepaid baggage associated with a ticket whose itinerary originates in Korea is refundable. The refund fee is 25% of the unused prepaid baggage's value.</li>
+                                    </ul>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-content fade-in" stepper-label="6">
+                <div class="w-100 h-100">
+                    <div class="my-0 mx-auto">
+
+                        <div class="d-flex flex-column justify-content-center align-items-center">
+                            <div class="text-center fw-bold">
+                                <h4>Passenger Informations</h4>
+                            </div>
+
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('5')">
+                                    Previous
+                                </button>
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('7')">
+                                    Next
+                                </button>
+                            </div>
+
+                            @* Phần thực hiện Step 6: *@
+                            <div class="d-flex flex-row  w-100 flex-wrap mt-5">
+                                <div class="p-10 d-flex flex-column justify-content-center align-items-start col-auto col-lg-4 me-3">
+                                    <form asp-controller="FlightBooking" asp-action="SubmitFlight" method="post">
+                                        @for (int i = 0; i < ViewBag.PassengerCounts; i++) // Chỉ số bắt đầu từ 0
+                                        {
+                                            <div class="row flex-grow-1">
+                                                <h4>Passenger @(i + 1)</h4>
+
+                                                <div class="mb-3 w-100">
+                                                    <label for="formGroupPassengerGender@i" class="form-label">Gender</label>
+                                                    <select class="form-select" aria-label="Passenger Gender" name="Passengers[@i].Gender" id="formGroupPassengerGender@i">
+                                                        <option value="">Select Gender</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                    </select>
+
+                                                </div>
+
+                                                <div class="mb-3 w-100">
+                                                    <label for="formGroupPassengerFirstName@i" class="form-label">First name/middle name on passport</label>
+                                                    <input type="text" class="form-control" name="Passengers[@i].FirstName" id="formGroupPassengerFirstName@i" placeholder="First name" />
+
+                                                </div>
+
+                                                <div class="mb-3 w-100">
+                                                    <label for="formGroupPassengerLastName@i" class="form-label">Last name</label>
+                                                    <input type="text" class="form-control" name="Passengers[@i].LastName" id="formGroupPassengerLastName@i" placeholder="Last name" />
+
+                                                </div>
+
+                                                <div class="mb-3 w-100">
+                                                    <label for="formGroupPassengerDateDOB@i" class="form-label">Day of Birth</label>
+                                                    <input type="date" class="form-control" name="Passengers[@i].DateOfBirth" id="formGroupPassengerDateDOB@i" />
+
+                                                </div>
+
+                                                <div class="mb-3 w-100">
+                                                    <label for="formGroupPassengerPhone@i" class="form-label">Phone number:</label>
+                                                    <input type="number" class="form-control" name="Passengers[@i].PhoneNumber" id="formGroupPassengerPhone@i" placeholder="Phone " />
+
+                                                </div>
+
+                                                <div class="mb-3 w-100">
+                                                    <label for="formGroupPassengerAddress@i" class="form-label">Address:</label>
+                                                    <input type="text" class="form-control" name="Passengers[@i].Address" id="formGroupPassengerAddress@i" placeholder="Address" />
+
+                                                </div>
+
+                                                <div class="mb-3 w-100">
+                                                    <label for="formGroupPassengerNationality@i" class="form-label">Nationality:</label>
+                                                    <input type="text" class="form-control" name="Passengers[@i].Nationality" id="formGroupPassengerNationality@i" placeholder="Nationality" />
+
+                                                </div>
+
+                                                <input type="hidden" name="Passengers[@i].DepartureSeat" value="SomeValue1">
+                                                <input type="hidden" name="Passengers[@i].ArrivalSeat" value="SomeValue1">
+                                                <input type="hidden" id="Passengers[@i].Baggage" name="Passengers[0].Baggage" value="">
+                                                <input type="hidden" id="Passengers[@i].Meal" name="Passengers[0].Meal" value="">
+                                                <input type="hidden" id="Passengers[@i].Lounge" name="Passengers[0].Lounge" value="">
+                                            </div>
+                                        }
+                                        <input type="hidden" name="ScheduleIds[0]" id="ScheduleIds[0]" value="SomeValue1">
+                                        <input type="hidden" name="ScheduleIds[1]" id="ScheduleIds[1]" value="SomeValue2">
+                                        <input type="hidden" name="ScheduleIds[2]" id="ScheduleIds[2]" value="SomeValue3">
+                                        <input type="hidden" name="ScheduleIds[3]" id="ScheduleIds[3]" value="SomeValue4">
+                                        <div class="my-3 d-flex justify-content-center align-items-end w-100">
+                                            <input class="btn btn-primary" style="border-radius:8px;" type="submit" value="Submit">
+                                        </div>
+                                    </form>
+
+
+                                </div>
+                                <div class="col-auto ms-sm-1 ms-lg-5">
+                                    <h4>Flight information</h4>
+                                    <div class="p-10 d-flex flex-column justify-content-center align-items-start me-3">
+                                        <div class="row flex-grow-1 mt-4 border border-1 ctborder-8" id="flightInfoFinal-Container">
+                                        </div>
+
+                                        <div class="row flex-grow-1 mt-4 border border-1 ctborder-8" id="flightOptionFinal-Container">
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stepper-content fade-in" stepper-label="7">
+                <div class="w-100 h-100" style="padding: 30px 10px; background: #f9f9f9">
+                    <div class="my-0 mx-auto"
+                         style="background: #f5f5f5">
+                        <div class="p-10 d-flex flex-column justify-content-center align-items-center">
+                            <div class="text-center pt-20 pe-0 pb-10 ps-0 fw-bold">
+                                Step 5
+                            </div>
+                            <div class="d-flex w-100 align-items-center justify-content-between">
+                                <button class="btn btn-primary btn-block" style="border-radius:8px;" onclick="stepper.navigate('6')">
+                                    Previous
+                                </button>
+                            </div>
+
+                            <div class="p-10 d-flex flex-column justify-content-center align-items-center w-100">
+                                <div class="text-center">
+                                    Congratulations! You have completed this process.
+                                    <span role="img" aria-label="image"> 🎉 </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="position-fixed top-0 end-0 p-3 " style="z-index: 11">
+    <div id="liveToast" class="toast border border-primary rounded rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header bg-primary">
+            <i class="fa-solid fa-plane-departure text-light"></i>
+            <strong class="me-auto text-light">Airline Reservation</strong>
+            <small class="text-light">Selected flight </small>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+            You have selected flight VN123 for your trip.
+        </div>
+    </div>
+</div>
+<script src="~/js/bookinghandle.js" asp-append-version="true">
+
+</script>

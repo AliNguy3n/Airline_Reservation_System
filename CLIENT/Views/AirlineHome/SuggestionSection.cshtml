@@ -1,0 +1,120 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<style>
+
+.responsive-img {
+    height: 20px;
+}
+
+@@media (min-width: 576px) {
+    .responsive-img {
+        height: 30px;
+    }
+}
+
+@@media (min-width: 992px) {
+    .responsive-img {
+        height: 40px;
+    }
+}
+    
+</style>
+
+<div class="row">
+    <div class="d-flex justify-content-center">
+        <div class="col-lg-11">
+            @if (ViewBag.suggestionTitle != null)
+            {
+                <h2 class="text-center">
+                    @ViewBag.suggestionTitle
+                </h2>
+
+            }
+            else
+            {
+                <h2 class="text-center">
+                    Supporting You Through Your Travel Journey
+                </h2>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center" style="height:100px">
+    @*<a class="">
+    <img class="h-100 w-auto" src="@ViewBag.sugItem1" onerror="replaceWithPlaceholder(this);" />
+    </a>
+    <a class="">
+    <img class="h-100 w-auto" src="@ViewBag.sugItem2" onerror="replaceWithPlaceholder(this);" />
+    </a>
+    <a class="">
+    <img class="h-100 w-auto" src="@ViewBag.sugItem3" onerror="replaceWithPlaceholder(this);" />
+    </a>
+    <a class="">
+    <img class="h-100 w-auto" src="@ViewBag.sugItem4" onerror="replaceWithPlaceholder(this);" />
+    </a> *@
+
+    <div class="col-md-11 ">
+        <div class="d-flex justify-content-between  ">
+
+            <div class="card-body align-items-center pt-4">
+                @* <h1 class="card-title placeholder-glow text-center">
+                <span class="placeholder col-6 bg-secondary"></span>
+                </h1> *@
+                <a class="">
+<<<<<<< HEAD
+                    <img class="w-auto responsive-img"  src="/publicresource/img/imgBooking.com_logo.svg" onerror="replaceWithPlaceholder(this);" />
+=======
+                    <img class="w-auto" style="height:40px;" src="https://imagestorage00.blob.core.windows.net/storageimage/imgBooking.com_logo.svg" onerror="replaceWithPlaceholder(this);" />
+>>>>>>> b5b9186 (Done-Latest)
+                </a>
+
+            </div>
+
+            <div class="card-body align-items-center pb-4">
+                @* <h1 class="card-title placeholder-glow text-center">
+                <span class="placeholder col-6 bg-secondary"></span>
+                </h1> *@
+                <a class="">
+<<<<<<< HEAD
+                    <img class="w-auto responsive-img" src="/publicresource/img/imgTraveloca.svg" onerror="replaceWithPlaceholder(this);" />
+=======
+                    <img class="w-auto" style="height:40px;" src="https://imagestorage00.blob.core.windows.net/storageimage/imgTraveloca.svg" onerror="replaceWithPlaceholder(this);" />
+>>>>>>> b5b9186 (Done-Latest)
+                </a>
+            </div>
+
+            <div class="card-body align-items-center pb-4">
+                @* <h1 class="card-title placeholder-glow text-center">
+                <span class="placeholder col-6 bg-secondary"></span>
+                </h1> *@
+                <a class="">
+<<<<<<< HEAD
+                    <img class="w-auto responsive-img" src="/publicresource/img/imgAirbnb.svg" onerror="replaceWithPlaceholder(this);" />
+=======
+                    <img class="w-auto" style="height:40px;" src="https://imagestorage00.blob.core.windows.net/storageimage/imgAirbnb.svg" onerror="replaceWithPlaceholder(this);" />
+>>>>>>> b5b9186 (Done-Latest)
+                </a>
+
+            </div>
+
+            <div class="card-body align-items-center pb-4">
+                @* <h1 class="card-title placeholder-glow text-center">
+                <span class="placeholder col-6 bg-secondary"></span>
+                </h1> *@
+                <a class="">
+<<<<<<< HEAD
+                    <img class="w-auto responsive-img" src="/publicresource/img/imgAgoda.svg" onerror="replaceWithPlaceholder(this);" />
+=======
+                    <img class="w-auto" style="height:40px;" src="https://imagestorage00.blob.core.windows.net/storageimage/imgAgoda.svg" onerror="replaceWithPlaceholder(this);" />
+>>>>>>> b5b9186 (Done-Latest)
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>

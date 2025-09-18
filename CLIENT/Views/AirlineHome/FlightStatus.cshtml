@@ -1,0 +1,245 @@
+﻿@using CLIENT.DTO.FlightBooking;
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+    var ticketInfos = TempData["TicketInfo"] as List<TicketInfoDTO>;
+
+}
+
+<link href="~/css/AirlineHome/searchflight.css" rel="stylesheet" />
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>SearchFlight</title>
+</head>
+<body>
+    @foreach(var ticketInfo in ticketInfos)
+    {
+            // FORMAT TIME
+            var boardingDateTime = DateTime.Today.Add(ticketInfo.BoardingTime.ToTimeSpan());
+            var arrivalTime = boardingDateTime + ticketInfo.EstimatedTime;
+            var newArrivalTime = TimeOnly.FromDateTime(arrivalTime);
+            var estimatedTimeFormatted = $"{ticketInfo.EstimatedTime.Hours}h {ticketInfo.EstimatedTime.Minutes}m";
+
+            // FORMAT DATE
+
+            var flightDate = ticketInfo.FDate.ToDateTime(TimeOnly.MinValue);
+            var formattedDate = flightDate.ToString("dddd, MMM dd'th', yyyy");
+            var formattedDay = flightDate.ToString("dddd");
+            formattedDate = flightDate.ToString($"dddd, MMM dd, yyyy");
+
+
+        @if (ticketInfo.PaymentStatus == "Paid" && ticketInfo.FDate >= DateOnly.FromDateTime(DateTime.Now))
+        {
+            <div class="container" style="border: 1px solid #BCCCDC; padding: 20px; margin-bottom: 25px;">
+                <div class="checkin-content">
+                    <div class="checkin-content-item-head d-flex justify-content-between">
+                        <div>FLIGHT</div>
+                        <div style="width: 458px; font-weight: 800;">@ticketInfo.AirportCity - @ticketInfo.ArrivalAirportCity</div>
+                    </div>
+                    <hr />
+                    <div style="display: flex; justify-content: space-between;">
+                        <div style="width: 200px;">
+                            <span>Name: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.FirstName @ticketInfo.LastName</span></span>
+                            <div class="d-flex flex-column">
+
+                                <span>Ticket Number:</span>
+                                <span style="color: #4CC9FE; font-weight: 600; font-size: 30px">@ticketInfo.TicketNumber</span>
+                            </div>
+
+                            <div class="d-flex flex-column">
+                                <span>Gate: <span style="font-weight: 800; font-size: 20px;">@ticketInfo?.Gate</span></span>
+                                <span>Class: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.SeatClass</span></span>
+                                <span>Seat: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.SeatColumns@ticketInfo?.SeatRows</span></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <i class="fa-solid fa-plane-departure" style="font-size: 40px;"></i>
+                                <div>
+                                    <h4 style="font-size: 16px;">BamBoo</h4>
+                                    <p>Airbus A320</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="width: 460px;">
+                            <div>
+                                <h3>@formattedDate</h3>
+                                <p>@ticketInfo.BoardingTime.ToString("HH:mm") - @newArrivalTime.ToString("HH:mm") (@estimatedTimeFormatted, @ticketInfo.TripType)</p>
+                            </div>
+
+                            <div class="d-flex align-items-center mt-3" style="gap: 70px">
+                                <div class="d-flex flex-column justify-content-between" style="height: 200px;">
+                                    <p style="font-weight:bold; width:50px">@ticketInfo.BoardingTime.ToString("HH:mm") <span style="font-weight: normal; color:#9AA6B2;">@formattedDay</span></p>
+                                    <p style="font-weight:bold; width:50px">@newArrivalTime.ToString("HH:mm") <span style="font-weight: normal; color:#9AA6B2;">@formattedDay</span></p>
+                                </div>
+                                <div class="d-flex flex-column justify-content-between align-items-center" style="font-weight: 400;">
+                                    <span style="font-size: 30px; line-height: 0.1">●</span>
+                                    <span style="font-size: 120px; line-height: 1">|</span>
+                                    <span style="font-size: 30px; line-height: 1.5;">●</span>
+                                </div>
+                                <div class="d-flex flex-column justify-content-between" style="height: 180px;">
+                                    <div>
+                                        <p style="font-weight:bold; width:100%; line-height: 0;">@ticketInfo.AirportCity (@ticketInfo.AirportCode)</p>
+                                        <span style="font-weight: normal; color:#9AA6B2;">@ticketInfo.AirportName</span>
+                                    </div>
+                                    <div>
+                                        <p style="font-weight:bold; width:100%; line-height: 0;">@ticketInfo.ArrivalAirportCity (@ticketInfo.ArrivalAirportCode) </p>
+                                        <span style="font-weight: normal; color:#9AA6B2;">@ticketInfo.ArrivalAirportName</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            if (ticketInfo.PaymentStatus == "Refund")
+            {
+
+                <div class="container" style="border: 1px solid #BCCCDC; padding: 20px">
+                    <div class="checkin-content">
+                        <div class="checkin-content-item-head d-flex justify-content-between">
+                            <div>FLIGHT</div>
+                            <div style="width: 458px; font-weight: 800;">@ticketInfo.AirportCity - @ticketInfo.ArrivalAirportCity</div>
+                        </div>
+                        <hr />
+                        <div style="display: flex; justify-content: space-between;">
+                            <div style="width: 200px;">
+                                <span>Name: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.FirstName @ticketInfo.LastName</span></span>
+                                <div class="d-flex flex-column">
+
+                                    <span>Ticket Number:</span>
+                                    <span style="color: #4CC9FE; font-weight: 600; font-size: 30px">@ticketInfo.TicketNumber</span>
+                                </div>
+
+                                <div class="d-flex flex-column">
+                                    <span>Gate: <span style="font-weight: 800; font-size: 20px;">@ticketInfo?.Gate</span></span>
+                                    <span>Class: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.SeatClass</span></span>
+                                    <span>Seat: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.SeatColumns@ticketInfo?.SeatRows</span></span>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <i class="fa-solid fa-plane-departure" style="font-size: 40px;"></i>
+                                    <div>
+                                        <h4 style="font-size: 16px;">BamBoo</h4>
+                                        <p>Airbus A320</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="width: 460px;">
+                                <div>
+                                    <h3>@formattedDate</h3>
+                                    <p>@ticketInfo.BoardingTime.ToString("HH:mm") - @newArrivalTime.ToString("HH:mm") (@estimatedTimeFormatted, @ticketInfo.TripType)</p>
+                                </div>
+
+                                <div class="d-flex align-items-center mt-3" style="gap: 70px">
+                                    <div class="d-flex flex-column justify-content-between" style="height: 200px;">
+                                        <p style="font-weight:bold; width:50px">@ticketInfo.BoardingTime.ToString("HH:mm") <span style="font-weight: normal; color:#9AA6B2;">@formattedDay</span></p>
+                                        <p style="font-weight:bold; width:50px">@newArrivalTime.ToString("HH:mm") <span style="font-weight: normal; color:#9AA6B2;">@formattedDay</span></p>
+                                    </div>
+                                    <div class="d-flex flex-column justify-content-between align-items-center" style="font-weight: 400;">
+                                        <span style="font-size: 30px; line-height: 0.1">●</span>
+                                        <span style="font-size: 120px; line-height: 1">|</span>
+                                        <span style="font-size: 30px; line-height: 1.5;">●</span>
+                                    </div>
+                                    <div class="d-flex flex-column justify-content-between" style="height: 180px;">
+                                        <div>
+                                            <p style="font-weight:bold; width:100%;">@ticketInfo.AirportCity (@ticketInfo.AirportCode)</p>
+                                            <span style="font-weight: normal; color:#9AA6B2; line-height: 0.2;">@ticketInfo.AirportName</span>
+                                        </div>
+                                        <div>
+                                            <p style="font-weight:bold; width:100%;">@ticketInfo.ArrivalAirportCity (@ticketInfo.ArrivalAirportCode) </p>
+                                            <span style="font-weight: normal; color:#9AA6B2; line-height: 0.2;">@ticketInfo.ArrivalAirportName</span>
+                                        </div>
+                                        <div>
+                                            <h3 style="line-height: 0" class="text-warning">REFUNDED</h3>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            if (ticketInfo.FDate < DateOnly.FromDateTime(DateTime.Now))
+            {
+                <div class="container" style="border: 1px solid #BCCCDC; padding: 20px">
+                    <div class="checkin-content">
+                        <div class="checkin-content-item-head d-flex justify-content-between">
+                            <div>FLIGHT</div>
+                            <div style="width: 458px; font-weight: 800;">@ticketInfo.AirportCity - @ticketInfo.ArrivalAirportCity</div>
+                        </div>
+                        <hr />
+                        <div style="display: flex; justify-content: space-between;">
+                            <div style="width: 200px;">
+                                <span>Name: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.FirstName @ticketInfo.LastName</span></span>
+                                <div class="d-flex flex-column">
+
+                                    <span>Ticket Number:</span>
+                                    <span style="color: #4CC9FE; font-weight: 600; font-size: 30px">@ticketInfo.TicketNumber</span>
+                                </div>
+
+                                <div class="d-flex flex-column">
+                                    <span>Gate: <span style="font-weight: 800; font-size: 20px;">@ticketInfo?.Gate</span></span>
+                                    <span>Class: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.SeatClass</span></span>
+                                    <span>Seat: <span style="font-weight: 800; font-size: 20px;">@ticketInfo.SeatColumns@ticketInfo?.SeatRows</span></span>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <i class="fa-solid fa-plane-departure" style="font-size: 40px;"></i>
+                                    <div>
+                                        <h4 style="font-size: 16px;">BamBoo</h4>
+                                        <p>Airbus A320</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="width: 460px;">
+                                <div>
+                                    <h3>@formattedDate</h3>
+                                    <p>@ticketInfo.BoardingTime.ToString("HH:mm") - @newArrivalTime.ToString("HH:mm") (@estimatedTimeFormatted, @ticketInfo.TripType)</p>
+                                </div>
+
+                                <div class="d-flex align-items-center mt-3" style="gap: 70px">
+                                    <div class="d-flex flex-column justify-content-between" style="height: 200px;">
+                                        <p style="font-weight:bold; width:50px">@ticketInfo.BoardingTime.ToString("HH:mm") <span style="font-weight: normal; color:#9AA6B2;">@formattedDay</span></p>
+                                        <p style="font-weight:bold; width:50px">@newArrivalTime.ToString("HH:mm") <span style="font-weight: normal; color:#9AA6B2;">@formattedDay</span></p>
+                                    </div>
+                                    <div class="d-flex flex-column justify-content-between align-items-center" style="font-weight: 400;">
+                                        <span style="font-size: 30px; line-height: 0.1">●</span>
+                                        <span style="font-size: 120px; line-height: 1">|</span>
+                                        <span style="font-size: 30px; line-height: 1.5;">●</span>
+                                    </div>
+                                    <div class="d-flex flex-column justify-content-between" style="height: 200px;">
+                                        <div>
+                                            <p style="font-weight:bold; width:100%;">@ticketInfo.AirportCity (@ticketInfo.AirportCode)</p>
+                                            <span style="font-weight: normal; color:#9AA6B2; line-height: 0.2;">@ticketInfo.AirportName</span>
+                                        </div>
+                                        <div>
+                                            <p style="font-weight:bold; width:100%;">@ticketInfo.ArrivalAirportCity (@ticketInfo.ArrivalAirportCode) </p>
+                                            <span style="font-weight: normal; color:#9AA6B2; line-height: 0.2;">@ticketInfo.ArrivalAirportName</span>
+                                        </div>
+                                        <div>
+                                            <h3 style="line-height: 0" class="text-danger">OVERTIME</h3>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    }
+
+</body>
+</html>

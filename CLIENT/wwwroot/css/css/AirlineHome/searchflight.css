@@ -1,0 +1,30 @@
+﻿.checkin-title{
+    height: 50px;
+    background-color: grey;
+    line-height: 50px;
+    padding: 0 20px;
+    font-size: 20px;
+}
+
+
+
+.checkin-content-item {
+    width: 200px;
+}
+
+.checkin-content-item h4{
+    font-size: 16px;
+}
+
+.checkin-content-item i{
+    font-size: 40px;
+}
+
+.checkin-content-body{
+    display: flex;
+    justify-content: space-between;
+}
+
+.checkin-content-information{
+    width: 460px;
+}

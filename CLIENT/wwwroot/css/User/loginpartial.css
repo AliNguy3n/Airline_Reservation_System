@@ -1,0 +1,238 @@
+﻿/* -----------------------------------------------Drop Down ------------------------------------------------*/
+
+.dropdown-custom a.custom-name {
+    font-weight: bold;
+}
+
+.dropdown-custom:hover .dropdown-menu-custom {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent;
+    align-items: center;
+    gap: 5px;
+    position: absolute;
+    top: 50px;
+    right: 15px;
+    min-width: fit-content; 
+    border:none;
+    max-width: 300px;
+}
+
+
+.dropdown-custom a.custom-name::before {
+    content: '';
+    display: block;
+    height: 100px;
+    background: transparent;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+}
+
+.dropdown-custom {
+    position: relative;
+}
+
+/* ----------------------------------------------- Logout ------------------------------------------------*/
+
+.Btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition-duration: .3s;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+    background-color: rgb(255, 65, 65);
+}
+
+/* plus sign */
+.sign {
+    width: 100%;
+    transition-duration: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .sign svg {
+        width: 17px;
+    }
+
+        .sign svg path {
+            fill: white;
+        }
+/* text */
+.text {
+    position: absolute;
+    right: 0%;
+    width: 0%;
+    opacity: 0;
+    color: white;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-align:center;
+    transition-duration: .3s;
+}
+/* hover effect on button width */
+.Btn:hover {
+    width: 125px;
+    border-radius: 50px;
+    transition-duration: .3s;
+}
+
+    .Btn:hover .sign {
+        width: 50%;
+        transition-duration: .3s;
+        padding-left: 20px;
+    }
+    /* hover effect button's text */
+    .Btn:hover .text {
+        opacity: 1;
+        width: 70%;
+        transition-duration: .3s;
+        padding-right: 10px;
+    }
+/* button click effect*/
+.Btn:active {
+    transform: translate(2px,2px);
+}
+
+/* ----------------------------------------------- Edit ------------------------------------------------*/
+
+/* From Uiverse.io by aaronross1 */
+.edit-button-user {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #37AFE1;
+    border: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+    cursor: pointer;
+    transition-duration: 0.3s;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none !important;
+}
+
+.edit-svgIcon {
+    width: 17px;
+    transition-duration: 0.3s;
+}
+
+    .edit-svgIcon path {
+        fill: white;
+    }
+
+.edit-button-user:hover {
+    width: 120px;
+    border-radius: 50px;
+    transition-duration: 0.3s;
+    background-color: #37AFE1;
+    align-items: center;
+}
+
+    .edit-button-user:hover .edit-svgIcon {
+        width: 20px;
+        transition-duration: 0.3s;
+        transform: translateY(60%);
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+
+.edit-button-user::before {
+    display: none;
+    content: "Profile";
+    color: white;
+    transition-duration: 0.3s;
+    font-size: 5px;
+}
+
+.edit-button-user:hover::before {
+    display: block;
+    padding-right: 10px;
+    font-size: 13px;
+    opacity: 1;
+    transform: translateY(0px);
+    transition-duration: 0.3s;
+}
+
+/* ----------------------------------------------- Edit Admin ------------------------------------------------*/
+
+/* From Uiverse.io by aaronross1 */
+.edit-button-admin {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #37AFE1;
+    border: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+    cursor: pointer;
+    transition-duration: 0.3s;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none !important;
+}
+
+.edit-svgIcon {
+    width: 17px;
+    transition-duration: 0.3s;
+}
+
+    .edit-svgIcon path {
+        fill: white;
+    }
+
+.edit-button-admin:hover {
+    width: 120px;
+    border-radius: 50px;
+    transition-duration: 0.3s;
+    background-color: #37AFE1;
+    align-items: center;
+}
+
+    .edit-button-admin:hover .edit-svgIcon {
+        width: 20px;
+        transition-duration: 0.3s;
+        transform: translateY(60%);
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+
+.edit-button-admin::before {
+    display: none;
+    content: "Admin Pannel";
+    color: white;
+    transition-duration: 0.3s;
+    font-size: 5px;
+}
+
+.edit-button-admin:hover::before {
+    display: block;
+    padding-right: 10px;
+    font-size: 13px;
+    opacity: 1;
+    transform: translateY(0px);
+    transition-duration: 0.3s;
+}

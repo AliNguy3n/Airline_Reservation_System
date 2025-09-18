@@ -1,0 +1,80 @@
+﻿:root {
+    --primary: #1B3165;
+    --secondary: #FF4B4B;
+    --tertiary: #02A9EB;
+    --quaternary: #A4FFD9;
+    --base: #FFFFFF;
+    --bdprimary: #E2E8F0;
+    --bdsecondary: #D9D9D9;
+    --bdtertiary: #02A9EB;
+    --brprimary: #E2E8F0;
+    --brsecondary: #F4F4F4;
+    --gprimary: #D9D9D9;
+    --gsecondary: #D9D9D9;
+    --gtertiary: #D9D9D9;
+    --gquaternary: #D9D9D9;
+}
+
+footer {
+    width: 100%;
+    background-color: var(--brprimary);
+}
+
+.bg-container {
+    width: 100%;
+    padding: 30px 0;
+    color: var(--primary);
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+    .contact-icon h5 {
+        margin-right: 20px;
+        font-size: 20px; 
+    }
+
+    .contact-icon a {
+        margin: 0 10px; 
+        font-size: 40px; 
+        color: #007bff; 
+        text-decoration: none; 
+    }
+
+        .contact-icon a:hover {
+            color: #0056b3; 
+        }
+
+    .contact-icon .text-32 {
+        font-size: 14px; 
+        color: #007bff;
+        margin-left: 5px; 
+        vertical-align: middle; 
+    }
+
+    .contact-icon .d-flex {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .contact-icon a .facebook {
+        color: #1877f2; 
+    }
+
+    .contact-icon a .instagram {
+        background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .contact-icon a .pinterest {
+        color: #E60023; 
+    }
+
+    .contact-icon a .twitter {
+        color: #1DA1F2; 
+    }

@@ -1,0 +1,116 @@
+﻿﻿
+<<<<<<< HEAD
+
+
+=======
+>>>>>>> b5b9186 (Done-Latest)
+/*.brcl-bussines {
+    background-color: #c1d3fe;
+}
+
+.brcl-premium {
+    background-color: #d7e3fc;
+}
+
+.brcl-economy {
+    background-color: #edf2fb;
+}*/
+/* Style mặc định cho các step */
+.step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+/* Vòng tròn step */
+.step .step-number {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ccc;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* Nội dung bên dưới mỗi step */
+.step .step-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+/* Step đã hoàn thành */
+.step.completed .step-number {
+    border-color: #28a745; /* Màu viền xanh lá */
+    background-color: #28a745; /* Màu nền xanh lá */
+    color: #fff; /* Màu chữ trắng */
+}
+
+.step.completed .step-text {
+    color: #28a745; /* Màu chữ xanh lá */
+}
+
+/* Step hiện tại */
+.step.active .step-number {
+    border-color: #007bff; /* Màu viền xanh dương */
+    background-color: #007bff; /* Màu nền xanh dương */
+    color: #fff; /* Màu chữ trắng */
+}
+
+.step.active .step-text {
+    color: #007bff; /* Màu chữ xanh dương */
+}
+
+/* Đường nối giữa các step */
+.steps-container .steps .step::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    width: 40px;
+    height: 2px;
+    background-color: #ccc;
+    z-index: -1;
+}
+
+.steps-container .steps .step:last-child::after {
+    display: none;
+}
+
+/* Đường nối đã hoàn thành */
+.step.completed::after {
+    background-color: #28a745; /* Màu xanh lá cho đường nối */
+}
+
+.ticket {
+    width: 300px;
+    height: 150px;
+    border: 1px solid black;
+    margin: 20px auto;
+    position: relative;
+}
+
+.perforation {
+    height: 2px;
+    width: 100%;
+    background: repeating-linear-gradient( to right, transparent, transparent 5px, black 5px, black 7px ); /* Dòng chấm cách nhau */
+    position: absolute;
+    top: 50%;
+    left: 0;
+<<<<<<< HEAD
+}
+=======
+}
+>>>>>>> b5b9186 (Done-Latest)

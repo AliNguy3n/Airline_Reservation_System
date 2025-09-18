@@ -1,0 +1,80 @@
+﻿@model CLIENT.DTO.Admin.SeatDTO
+
+@{
+    Layout = null;
+}
+<style>
+    .custom-select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M6%209l-3-3h6z%22/%3E%3C/svg%3E');
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 12px 12px;
+        padding-right: 30px;
+    }
+</style>
+
+
+    <div class="modal" tabindex="-1" id="updateSeat">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="addSeatLabel">Update Seat</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form asp-action="UpdateSeat">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group">
+                            <label asp-for="AircraftId" class="control-label"></label>
+                            <select asp-for="AircraftId" class="form-control custom-select">
+                                <option value="">-- Select Aircraft --</option>
+                                @foreach (var item in (List<SelectListItem>)ViewBag.Aircraft)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="AircraftId" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Class" class="control-label"></label>
+                            <select asp-for="Class" class="form-control custom-select">
+                                <option value="">-- Select Class --</option>
+                                <option value="Economy">Economy-</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Business">Business</option>
+                            </select>
+                            <span asp-validation-for="Class" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="SRows" class="control-label"></label>
+                            <input asp-for="SRows" class="form-control" />
+                            <span asp-validation-for="SRows" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="SColumns" class="control-label"></label>
+                            <select asp-for="SColumns" class="form-control custom-select">
+                                <option value="">-- Select Seat Column --</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                            </select>
+                            <span asp-validation-for="SColumns" class="text-danger"></span>
+                        </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>

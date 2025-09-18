@@ -1,0 +1,382 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+@import url('https://fonts.cdnfonts.com/css/oprah-suede');
+@import url('https://fonts.cdnfonts.com/css/kevlar-underwear');
+
+a.sidebar-link span {
+    font-family: 'Kevlar Underwear', sans-serif;
+}
+
+
+*,
+::after,
+::before {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #fff;
+}
+
+h3 {
+    font-size: 1.2375rem;
+    color: #FFF;
+}
+
+a {
+    cursor: pointer;
+    text-decoration: none;
+    
+}
+
+li {
+    list-style: none;
+}
+
+/* Layout skeleton */
+
+.wrapper {
+    align-items: stretch;
+    display: flex;
+    width: 100%;
+}
+
+#sidebar {
+    max-width: 264px;
+    min-width: 264px;
+    transition: all 0.35s ease-in-out;
+    box-shadow: 0 0 35px 0 rgba(49, 57, 66, 0.5);
+    background-color: #111111;
+    z-index: 1111;
+}
+
+    /* -------------------------------------------------------------------- Sidebar collapse  -------------------------------------------------------------------- */
+
+#sidebar.collapsed {
+   margin-left: -264px;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    transition: all 0.35s ease-in-out;
+}
+
+
+
+.sidebar-logo {
+    padding: 1.15rem 1.5rem;
+}
+
+    a .sidebar-logo {
+        color: #e9ecef;
+        font-size: 2.2rem;
+        font-weight: 600;
+        font-family: 'Oprah Suede', sans-serif;
+    }
+
+.sidebar-nav {
+    padding: 0;
+
+}
+
+
+/*  -------------------------------------------------------------------- Sidebar active --------------------------------------------------------------------*/
+
+.sidebar-item-logout {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    padding: .625rem 3rem;
+    font-size: 1.5rem;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    color: #e9ecef;
+    font-family: 'Kevlar Underwear', sans-serif;
+}
+
+    .sidebar-item-logout:hover {
+        color: #e9ecef;
+        background-color: red;
+    }
+
+.sidebar-link[data-bs-toggle="collapse"]::after {
+        border: solid;
+        border-width: 0 .075rem .075rem 0;
+        content: "";
+        display: inline-block;
+        padding: 2px;
+        position: absolute;
+        right: 1.5rem;
+        top: 1.4rem;
+        transform: rotate(-135deg);
+        transition: all .2s ease-out;
+}
+
+.sidebar-link[data-bs-toggle="collapse"].collapsed::after {
+    transform: rotate(45deg);
+    transition: all .2s ease-out;
+}
+
+.content {
+    flex: 1;
+    max-width: 100vw;
+    width: 100vw;
+}
+
+/* Responsive */
+
+@media (min-width:768px) {
+    .content {
+        width: auto;
+    }
+}
+
+
+/* ------------------------------------------ SWITCH ---------------------------------------------------------- */
+.plane-switch {
+    --dot: #fff;
+    --street: #6B6D76;
+    --street-line: #A8AAB4;
+    --street-line-mid: #C0C2C8;
+    --sky-1: #60A7FA;
+    --sky-2: #2F8EFC;
+    --light-1: rgba(255, 233, 0, 1);
+    --light-2: rgba(255, 233, 0, .3);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    margin-left: 10px;
+}
+
+    .plane-switch input {
+        display: none;
+    }
+
+        .plane-switch input + div {
+            -webkit-mask-image: -webkit-radial-gradient(white, black);
+            position: relative;
+            overflow: hidden;
+            width: 50px;
+            height: 25px;
+            padding: 1px;
+            border-radius: 13px;
+            background: linear-gradient(90deg, var(--street) 0%, var(--street) 25%, var(--sky-1) 75%, var(--sky-2) 100%) left var(--p, 0%) top 0;
+            background-position-x: var(--p, 0%);
+            background-size: 400% auto;
+            transition: background-position 0.6s;
+        }
+
+            .plane-switch input + div:before, .plane-switch input + div:after {
+                content: "";
+                display: block;
+                position: absolute;
+                transform: translateX(var(--s, 0));
+                transition: transform 0.3s;
+            }
+
+            .plane-switch input + div:before {
+                width: 42px;
+                right: 2px;
+                top: 4px;
+                height: 1px;
+                background: var(--street-line);
+                box-shadow: 0 16px 0 0 var(--street-line);
+            }
+
+            .plane-switch input + div:after {
+                width: 2px;
+                height: 2px;
+                border-radius: 50%;
+                left: 23px;
+                top: 1px;
+                -webkit-animation: lights2 2s linear infinite;
+                animation: lights2 2s linear infinite;
+                box-shadow: inset 0 0 0 2px var(--light-1), 0 21px 0 var(--light-1), 8px 0 0 var(--light-2), 8px 21px 0 var(--light-2), 16px 0 0 var(--light-2), 16px 21px 0 var(--light-2);
+            }
+
+            .plane-switch input + div span {
+                display: block;
+                position: absolute;
+            }
+
+                .plane-switch input + div span.street-middle {
+                    top: 12px;
+                    left: 21px;
+                    width: 3px;
+                    height: 1px;
+                    transform: translateX(var(--s, 0));
+                    background: var(--street-line-mid);
+                    box-shadow: 5px 0 0 var(--street-line-mid), 10px 0 0 var(--street-line-mid), 15px 0 0 var(--street-line-mid), 20px 0 0 var(--street-line-mid), 25px 0 0 var(--street-line-mid);
+                    transition: transform 0.3s;
+                }
+
+                .plane-switch input + div span.cloud {
+                    width: 12px;
+                    height: 4px;
+                    border-radius: 2px;
+                    background: #fff;
+                    position: absolute;
+                    top: var(--ct, 8px);
+                    left: 100%;
+                    opacity: var(--co, 0);
+                    transition: opacity 0.3s;
+                    -webkit-animation: clouds2 2s linear infinite var(--cd, 0s);
+                    animation: clouds2 2s linear infinite var(--cd, 0s);
+                }
+
+                    .plane-switch input + div span.cloud:before, .plane-switch input + div span.cloud:after {
+                        content: "";
+                        position: absolute;
+                        transform: translateX(var(--cx, 0));
+                        border-radius: 50%;
+                        width: var(--cs, 5px);
+                        height: var(--cs, 5px);
+                        background: #fff;
+                        bottom: 1px;
+                        left: 1px;
+                    }
+
+                    .plane-switch input + div span.cloud:after {
+                        --cs: 6px;
+                        --cx: 4px;
+                    }
+
+                    .plane-switch input + div span.cloud.two {
+                        --ct: 20px;
+                        --cd: 1s;
+                        opacity: var(--co-2, 0);
+                    }
+
+            .plane-switch input + div div {
+                display: table;
+                position: relative;
+                z-index: 1;
+                padding: 5px;
+                border-radius: 50%;
+                background: var(--dot);
+                transform: translateX(var(--x, 0));
+                transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.35, 1.2);
+            }
+
+                .plane-switch input + div div svg {
+                    width: 13px;
+                    height: 13px;
+                    display: block;
+                    color: var(--c, var(--street));
+                    transition: color 0.6s;
+                }
+
+        .plane-switch input:checked + div {
+            --p: 100%;
+            --x: 25px;
+            --s: -50px;
+            --c: var(--sky-2);
+            --co: .8;
+            --co-2: .6;
+        }
+
+@keyframes lights2 {
+    20%, 30% {
+        box-shadow: inset 0 0 0 2px var(--light-2), 0 21px 0 var(--light-2), 8px 0 0 var(--light-1), 8px 21px 0 var(--light-1), 16px 0 0 var(--light-2), 16px 21px 0 var(--light-2);
+    }
+
+    55%, 65% {
+        box-shadow: inset 0 0 0 2px var(--light-2), 0 21px 0 var(--light-2), 8px 0 0 var(--light-2), 8px 21px 0 var(--light-2), 16px 0 0 var(--light-1), 16px 21px 0 var(--light-1);
+    }
+
+    90%, 100% {
+        box-shadow: inset 0 0 0 2px var(--light-1), 0 21px 0 var(--light-1), 8px 0 0 var(--light-2), 8px 21px 0 var(--light-2), 16px 0 0 var(--light-2), 16px 21px 0 var(--light-2);
+    }
+}
+
+@keyframes clouds2 {
+    97% {
+        transform: translateX(-72px);
+        visibility: visible;
+    }
+
+    98%, 100% {
+        visibility: hidden;
+    }
+
+    99% {
+        transform: translateX(-72px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+
+/* ---------------------------------------------------------------------- LOGOUT ------------------------------------------------------------------------- */
+.Btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition-duration: .3s;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+    background-color: rgb(255, 65, 65);
+}
+
+/* plus sign */
+.sign {
+    width: 100%;
+    transition-duration: .3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .sign svg {
+        width: 17px;
+    }
+
+        .sign svg path {
+            fill: white;
+        }
+/* text */
+.text {
+    position: absolute;
+    right: 0%;
+    width: 0%;
+    opacity: 0;
+    color: white;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition-duration: .3s;
+}
+/* hover effect on button width */
+.Btn:hover {
+    width: 125px;
+    border-radius: 40px;
+    transition-duration: .3s;
+}
+
+    .Btn:hover .sign {
+        width: 30%;
+        transition-duration: .3s;
+        padding-left: 20px;
+    }
+    /* hover effect button's text */
+    .Btn:hover .text {
+        opacity: 1;
+        width: 70%;
+        transition-duration: .3s;
+        padding-right: 10px;
+    }
+/* button click effect*/
+.Btn:active {
+    transform: translate(2px,2px);
+}

@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airline Reservation</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/Base/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Base/text.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/User/icon.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/User/loginpartial.css" asp-append-version="true" />
+
+
+    <link rel="stylesheet" href="~/css/Base/header.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/CLIENT.styles.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&family=Offside&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+          integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="~/css/Base/customizecolor.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/AirlineHome/airlinehome.css" asp-append-version="true" />
+
+
+    @RenderSection("BookingStyle", required: false)
+</head>
+<body>
+    <header>
+        @Html.Partial("~/Views/Layout/NavigationBar.cshtml")
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <footer>
+        @Html.Partial("~/Views/Layout/Footer.cshtml")
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/script.js" asp-append-version="true"></script>
+    @RenderSection("Steper", required: false)
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

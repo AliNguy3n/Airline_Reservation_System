@@ -1,0 +1,419 @@
+﻿
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+
+<link rel="stylesheet" href="~/css/AirlineHome/booking.css" />
+@model CLIENT.DTO.FlightBooking.FindFlightRequestDTO
+
+<section class="background-radial-gradient">
+
+    <div class="booking-text">
+        <h1>Make Your Reservation</h1>
+        <p>
+            "The journey of a thousand miles begins with a single step, and securing your reservation today
+            ensures that you take that step towards an unforgettable adventure tomorrow."
+        </p>
+    </div>
+
+    <form asp-controller="FlightBooking" asp-action="FindFlight" method="get" class="form-booking">
+        <div class="d-flex flex-column align-items-center">
+            <!-- Checkboxes -->
+            <div class="d-flex">
+                <div class="px-3">
+                    <input type="radio" class="way-option" id="one_way" name="flightType" value="one_way">
+                    <label for="one-way">One Way</label>
+                </div>
+                <div class="px-3">
+                    <input type="radio" class="way-option" checked id="roundtrip" name="flightType" value="roundtrip">
+                    <label for="roundtrip">Round Trip</label>
+                </div>
+            </div>
+        <div class="d-flex align-items-center mt-1">
+                <div class="col-auto">
+                    <label class="col-form-label px-3" for="passenger">Number of Passengers:</label>
+                </div>
+                <div class="col-md-3 col-lg-5 ">
+                    <select id="passenger" name="passenger" class="form-control ">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5+</option>
+                    </select>
+                    <span asp-validation-for="passenger" class="text-danger"></span>
+                </div>
+            </div>
+            </div>
+
+
+        <div class="d-flex flex-column mt-1">
+            <!-- Input for 'From' location -->
+            <div class="form-group px-sm-2 px-lg-3 flex-grow-1 w-100 w-md-auto">
+                <label for="departure">From:</label>
+                @* <input type="text" id="from" name="from" class="form-control" placeholder="Enter departure city"> *@
+                <select id="departure" name="departure" class="form-control custom-select">
+                    @if (ViewBag.listDeparture != null)
+                    {
+                        <option value="">-- Select Departure --</option>
+                        foreach (var item in ViewBag.listDeparture)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="">No departure cities available</option>
+                    }
+                </select>
+                <span asp-validation-for="departure" class="text-danger"></span>
+            </div>
+
+            <!-- Input for 'To' location -->
+            <div class="form-group px-sm-2 px-lg-3 flex-grow-1 w-100 w-md-auto">
+                <label for="to">To:</label>
+                @* <input type="text" id="to" name="to" class="form-control" placeholder="Enter destination city"> *@
+                <select id="arrival" name="arrival" class="form-control custom-select">
+                    @if (@ViewBag.listArrival != null)
+                    {
+                        <option value="">-- Select Arrival --</option>
+                        @foreach (var item in ViewBag.listArrival)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="">No arrival cities available</option>
+                    }
+                </select>
+                <span asp-validation-for="arrival" class="text-danger"></span>
+            </div>
+
+            <!-- Date picker for departure -->
+            <div class="form-group px-sm-2 px-lg-3 flex-grow-1 w-100 w-md-auto">
+                <label for="departureDate">Departure Date:</label>
+                <input type="date" id="departureDate" name="departureDate" class="form-control">
+                <span asp-validation-for="departureDate" class="text-danger"></span>
+            </div>
+
+            <!-- Date picker for arrival -->
+            <div class="form-group px-sm-2 px-lg-3 flex-grow-1 w-100 w-md-auto" id="return-date-container">
+                <label for="returnDate">Return Date:</label>
+                <input type="date" id="returnDate" name="returnDate" class="form-control">
+                <span asp-validation-for="returnDate" class="text-danger"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="form-group px-sm-2 px-lg-3 w-100 w-md-auto">
+                <button type="submit" class="btn btn-primary mt-3 w-100">Find Flights</button>
+            </div>
+
+        </div>
+    </form>
+</section>
+
+
+
+
+
+
+<!--  ----------------------------------------------------------------- TITLE ------------------------------------------------------------- -->
+<div class="container">
+    <div class="custom-underline">
+        <h1 class="custom-underline-item">
+            BOOKING
+        </h1>
+    </div>
+</div>
+
+
+<!--  ----------------------------------------------------------------- BOOKING STEP BY STEP ------------------------------------------------------- -->
+<div class="container">
+    <div class="step-by-step">
+        <div class="step-item">
+            <h1>STEP 1: FIND FLIGHTS</h1>
+            <hr/>
+            <h1>STEP 2: RESERVATION</h1>
+            <hr />
+            <h1>STEP 3: PAYMENT</h1>
+            <hr />
+            <h1>STEP 4: COMPLETE</h1>
+        </div>
+        <div class="process-item">
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/8c/b2/0a/8cb20af0304c9d6cf9a868faf21ffc17.jpg"/>
+            </div>
+            <hr />
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/e4/f9/10/e4f910db37c19f335c8a4fa30a9ff26d.jpg" />
+            </div>
+            <hr />
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/db/f8/35/dbf835e9c6ff131c54bdd4edd64f05d0.jpg" />
+            </div>
+            <hr />
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/b8/10/69/b8106907f1b60ab3f3dbb8a7f8fdf5f5.jpg" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container">
+    <div class="custom-underline">
+        <h1 class="custom-underline-item">
+            PRICE
+        </h1>
+    </div>
+</div>
+
+<section  class="d-flex justify-content-around align-items-center flex-wrap">
+    <!-- -------------------------------------------------- ECONOMY -------------------------------------------------------------- -->
+    <div class="card-price">
+        <div class="content-price">
+            <div class="title">ECONOMY</div>
+            <div class="price">FROM $480</div>
+            <div class="description">
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Check 1 bag free</span>
+                </div>
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Hand 1 bag free</span>
+                </div>
+
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Choose a Main Cabin seat</span>
+                </div>
+
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Changes allowed</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- -------------------------------------------------- PREMIUM -------------------------------------------------------------- -->
+    <div class="card-price">
+        <div class="content-price">
+            <div class="title">PREMIUM</div>
+            <div class="price">FROM $800</div>
+            <div class="description">
+                <div class="d-flex justify-content-start align-items-center">
+                <i class="fa-solid fa-check text-success me-2"></i>
+                <span class="text-start">Savour delicious meals</span>
+            </div>
+            <div class="d-flex justify-content-start align-items-center">
+                <i class="fa-solid fa-check text-success me-2"></i>
+                <span class="text-start">Check 2 bag free</span>
+            </div>
+
+            <div class="d-flex justify-content-start align-items-center">
+                <i class="fa-solid fa-check text-success me-2"></i>
+                <span class="text-start">Hand 1 bag free</span>
+            </div>
+
+            <div class="d-flex justify-content-start align-items-center">
+                <i class="fa-solid fa-check text-success me-2"></i>
+                <span class="text-start">Choose a wider seat with more legroom</span>
+            </div>
+
+            <div class="d-flex justify-content-start align-items-center">
+                <i class="fa-solid fa-check text-success me-2"></i>
+                <span class="text-start">Changes allowed</span>
+            </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- -------------------------------------------------- BUSINESS -------------------------------------------------------------- -->
+    <div class="card-price">
+        <div class="content-price">
+            <div class="title">BUSINESS</div>
+            <div class="price">FROM $1120</div>
+            <div class="description">
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Fine dining in the sky</span>
+                </div>
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Check 2 bag free</span>
+                </div>
+
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Hand 1 bag free</span>
+                </div>
+
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Choose a wider seat with more legroom</span>
+                </div>
+
+                <div class="d-flex justify-content-start align-items-center">
+                    <i class="fa-solid fa-check text-success me-2"></i>
+                    <span class="text-start">Changes allowed</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!--  ----------------------------------------------------------------- SCRIPT ------------------------------------------------------------- -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const oneWay = document.getElementById("one_way");
+        const roundTrip = document.getElementById("roundtrip");
+        const returnDate = document.getElementById("return-date-container");
+
+        // Hàm xử lý bật/tắt Return Date
+        function toggleReturnDate() {
+            if (oneWay.checked) {
+                returnDate.hidden = true;
+                returnDate.value = "";
+            } else {
+                returnDate.hidden = false;
+            }
+        }
+
+        // Gắn sự kiện change cho cả hai radio button
+        oneWay.addEventListener("change", toggleReturnDate);
+        roundTrip.addEventListener("change", toggleReturnDate);
+
+
+        toggleReturnDate();
+    });
+</script>
+
+<script>
+
+    const validateReturnDates = () => {
+        const departureDateInput = document.getElementById("departureDate");
+        const returnDateInput = document.getElementById("returnDate");
+
+        const oneWay = document.getElementById("one_way");
+        const roundTrip = document.getElementById("roundtrip");
+
+        const departureDate = departureDateInput.value ? new Date(departureDateInput.value) : null;
+        const returnDate = returnDateInput.value ? new Date(returnDateInput.value) : null;
+
+        const today = new Date();
+
+        // Đặt thời gian của ngày hiện tại về 0h để so sánh chính xác
+        today.setHours(0, 0, 0, 0);
+
+        let errors = [];
+        if (departureDate < today) {
+            errors.push("Departure date cannot be earlier than today.");
+        }
+
+        // Kiểm tra ngày về nếu chọn round-trip
+        if (roundTrip && roundTrip.checked) {
+            if (!returnDateInput.value) {
+                errors.push("Please select a return date.");
+            } else if (returnDate <= departureDate) {
+                errors.push("Return date must be later than the departure date.");
+            }
+        } else if (oneWay && oneWay.checked) {
+            if (returnDateInput) returnDateInput.value = ""; // Xóa ngày về nếu là one way
+        }
+
+        // Hiển thị lỗi nếu có
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+            return false;
+        }
+        return true;
+    };
+
+    const validateDepartureDates = () => {
+        const departureDateInput = document.getElementById("departureDate");
+        const departureDate = departureDateInput.value ? new Date(departureDateInput.value) : null;
+        const today = new Date();
+
+        today.setHours(0, 0, 0, 0); // Đặt thời gian về 0h để so sánh chính xác
+
+        let errors = [];
+
+        // Kiểm tra ngày đi
+        if (!departureDateInput.value) {
+            errors.push("Please select a departure date.");
+        } else if (departureDate < today) {
+            errors.push("Departure date cannot be earlier than today.");
+        }
+
+
+        // Hiển thị lỗi nếu có
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+            return false;
+        }
+        return true;
+    };
+
+    const validateLocation = () => {
+        const departure = document.getElementById("departure");
+        const arrival = document.getElementById("arrival");
+
+        let errors = [];
+
+        if (!departure || !arrival) {
+            errors.push("Missing form elements. Please check your HTML.");
+        }
+
+        if (departure && !departure.value) {
+            errors.push("Please select a departure location.");
+        }
+        if (arrival && !arrival.value) {
+            errors.push("Please select an arrival location.");
+        }
+
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+            return false;
+        }
+
+        return true;
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const departureDateInput = document.getElementById("departureDate");
+        const returnDateInput = document.getElementById("returnDate");
+        const form = document.querySelector("form");
+
+        // Gắn sự kiện validate khi thay đổi ngày
+        if (departureDateInput) {
+            departureDateInput.addEventListener("change", validateDepartureDates);
+        }
+        if (returnDateInput) {
+            returnDateInput.addEventListener("change", validateReturnDates);
+        }
+
+        // Gắn sự kiện validate khi submit form
+        if (form) {
+            form.addEventListener("submit", function (event) {
+                const isDepartureDateValid = validateDepartureDates();
+                const isReturnDateValid = validateReturnDates();
+
+                const isLocationValid = validateLocation();
+
+                // Chỉ ngăn gửi form nếu bất kỳ kiểm tra nào không hợp lệ
+                if (!isDepartureDateValid || !isReturnDateValid || !isLocationValid) {
+                    event.preventDefault(); // Ngăn việc gửi form nếu không hợp lệ
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,293 @@
+﻿
+<!--  -------------------------------------------------------------- BODY ---------------------------------------------------------------------- -->
+
+<div class="container">
+    <div class="custom-underline">
+        <h1 class="custom-underline-item">
+            LOCATION
+        </h1>
+    </div>
+</div>
+
+<!--  -------------------------------------------------------------- HAWAII ---------------------------------------------------------------------- -->
+<div class="card-container">
+    <div class="card-item">
+        <h1>HAWAII</h1>
+        <button class="learn-more">
+            <span class="circle" aria-hidden="true">
+                <span class="icon arrow"></span>
+            </span>
+            <span class="button-text">View More</span>
+        </button>
+    </div>
+    <!--  -------------------------------------------------------------- HAWAII 1 ---------------------------------------------------------------------- -->
+    <div class="card-location">
+       <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/ec/a8/32/eca832956ce473c06d6524e1fd710df7.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Hawaii Volcanoes National Park</p>
+                    <p class="card__description">
+                        Hawaii Volcanoes National Park promises a once-in-a-lifetime experience: getting up close and personal with active volcanoes.
+                    </p>
+                </div>
+            </div>
+       </div>
+        <!--  -------------------------------------------------------------- HAWAII 2 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/f9/00/9a/f9009ad62502fbf8a1bea07140a28d6e.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Hawaiian Island</p>
+                    <p class="card__description">
+                        Discover how to choose the best Hawaiian island, plan your flights, and find the perfect accommodation 
+                        for an unforgettable trip to the beautiful islands of Hawaii with sparkling waters, stunning sand beaches, waterfalls, and volcanoes
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- HAWAII 3 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/12/5b/47/125b47ab549a7c7b696bd68e42d86d80.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Big Island Budget Bliss</p>
+                    <p class="card__description">Visiting the Big Island, Hawaii is an experience of a lifetime, 
+                        but it can also be an expensive trip if not planned carefully, 
+                        so managing your finances is crucial to ensuring a stress-free and enjoyable trip.</p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- HAWAII 4 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/d2/5e/d4/d25ed463ee8315b8558f594545789006.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Waikiki Beach</p>
+                    <p class="card__description">
+                        Alohilani Resort Waikiki Beach is Hawaii's newest resort destination. 
+                        Discover David Rockwell’s stylish design, 2 Chef Morimoto dining experiences & more | Oceanside oceanfront ocean 
+                        view beachside aloha chic best urban hotel pacific light airy tone-on-tone palette
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!--  -------------------------------------------------------------- HUE CITY ---------------------------------------------------------------------- -->
+<div class="card-container">
+    <div class="card-item">
+        <h1>HUE CITY</h1>
+        <button class="learn-more">
+            <span class="circle" aria-hidden="true">
+                <span class="icon arrow"></span>
+            </span>
+            <span class="button-text">View More</span>
+        </button>
+    </div>
+    <!--  -------------------------------------------------------------- HUE CITY 1 ---------------------------------------------------------------------- -->
+    <div class="card-location">
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/5b/97/25/5b9725fdb4e447ea04e138ba96f65cab.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Imperial City</p>
+                    <p class="card__description">
+                        This former site of the old capitol has a moat and ten ornate gates guarding a palace, temples, gardens and tombs. 
+                        Its most prominent feature is a tall flag tower.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!--  -------------------------------------------------------------- HUE CITY 2 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/11/79/03/117903bfc864bfe759c01aee72053c4d.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Perfume River</p>
+                    <p class="card__description">
+                        The Perfume River Hue, or Huong River, is a picturesque waterway that flows through Hue city in central Vietnam.
+                        Aside from the beauty of the Huong river in the heart of Hue, 
+                        there are many appealing tourist activities that visitors should try at least once.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- HUE CITY 3 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/13/53/60/135360323c79ebacdaeb0ff60c8de982.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Thien Mu Pagoda</p>
+                    <p class="card__description">
+                        Experience serenity at the Thien Mu Pagoda in Vietnam, a symbol of spiritual beauty and history. 
+                        Explore its timeless architecture and peaceful surroundings.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- HUE CITY 4 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/02/28/e6/0228e6f44c89b21cbebda7d13e05334d.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Hai Van Pass</p>
+                    <p class="card__description">
+                        Read our guide to the Hai Van Pass in Vietnam. With Roadtrippers 
+                        Vietnam you can enjoy this amazing stretch of coast line in the back of a army style jeep.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--  -------------------------------------------------------------- PHU QUOC ---------------------------------------------------------------------- -->
+<div class="card-container">
+    <div class="card-item">
+        <h1>PHU QUOC ISLAND</h1>
+        <button class="learn-more">
+            <span class="circle" aria-hidden="true">
+                <span class="icon arrow"></span>
+            </span>
+            <span class="button-text">View More</span>
+        </button>
+    </div>
+    <!--  -------------------------------------------------------------- PHU QUOC 1 ---------------------------------------------------------------------- -->
+    <div class="card-location">
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/67/14/a1/6714a1d5252a31c4fae14b8a3c5715b5.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Phu Quoc Island</p>
+                    <p class="card__description">
+                        Phu Quoc Island, the largest island in Vietnam, is located in the Gulf of Thailand and is known 
+                        for its stunning beaches, crystal-clear waters, and lush tropical landscapes. 
+                        Often referred to as the ＂Pearl Island,＂ it boasts a mix of natural beauty and modern luxury
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!--  -------------------------------------------------------------- PHU QUOC 2 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/0a/f9/02/0af9027dd1561f5e7a720df5b4c24861.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Vin Wonders</p>
+                    <p class="card__description">
+                        Stretching over 50 hectares, VinWonders Phu Quoc is the most prominent top-class amusement park complex in Southwest Vietnam. 
+                        It contributes significantly to turning Phu Quoc into Vietnam’s premier attraction for domestic.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- PHU QUOC 3 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/b3/8a/4b/b38a4b2b00fcd09cddb6f86c21f43351.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Grand World</p>
+                    <p class="card__description">
+                        Grand World Phu Quoc is a premier entertainment and shopping complex located in Bai Dai, Ganh Dau, Phu Quoc district,
+                        Kien Giang province. It is part of the Vinpearl Phu Quoc tourism complex.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- PHU QUOC 4 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/16/53/d8/1653d83b6f00769a01a4994597a84e9c.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Star Beach</p>
+                    <p class="card__description">
+                        Reach for the stars and prepare for a mega splash at Crete’s best waterpark. 
+                        Our crown jewel, the one-of-a-kind Star Beach Water Park, promises an exhilarating summer holiday experience in Crete 
+                        filled with beachside excitement and safe, fun-filled adventures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--  -------------------------------------------------------------- SINGAPORE ---------------------------------------------------------------------- -->
+<div class="card-container">
+    <div class="card-item">
+        <h1>SINGAPORE</h1>
+        <button class="learn-more">
+            <span class="circle" aria-hidden="true">
+                <span class="icon arrow"></span>
+            </span>
+            <span class="button-text">View More</span>
+        </button>
+    </div>
+    <!--  -------------------------------------------------------------- SINGAPORE 1 ---------------------------------------------------------------------- -->
+    <div class="card-location">
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/04/21/60/0421605f2800053043de9519d53f4255.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Universal Studios</p>
+                    <p class="card__description">
+                        Universal Studios Singapore is a theme park located within Resorts World Sentosa on Sentosa Island, Singapore. 
+                        It features 28 rides, shows, and attractions in seven themed zones. 
+                        It was a key component of the Genting Group's bid for the right to build Singapore's second integrated resort.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!--  -------------------------------------------------------------- SINGAPORE 2 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/3b/e9/0a/3be90aaee10c8a6b38bb31b54a76031e.jpg" />
+                <div class="card__content">
+                    <p class="card__title">S.E.A Aquarium</p>
+                    <p class="card__description">
+                        Discover the best attractions in Sentosa Island, Singapore. 
+                        From thrilling adventures to serene landscapes, experience the excitement and beauty of Sentosa.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- SINGAPORE 3 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/e8/88/d9/e888d90682c1c90ada2e625c19ab6d15.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Gardens by the Bays</p>
+                    <p class="card__description">
+                        Rated No. 8 World's Top Attraction by Tripadvisor 2024 Travellers' Choice, Gardens by 
+                        the Bay is one of Asia’s premier horticultural destinations. 
+                        Discover a scenic paradise for nature and photography enthusiasts, as well as for the whole family!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--  -------------------------------------------------------------- SINGAPORE 4 ---------------------------------------------------------------------- -->
+        <div>
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/aa/82/70/aa82707c91ab8d487bfb1ccd26960308.jpg" />
+                <div class="card__content">
+                    <p class="card__title">Jewel Changi Airport</p>
+                    <p class="card__description">
+                        View the amazing 40m indoor waterfall at Singapore Jewel Changi Airport. 
+                        Surrounded by over 2,000 trees and 100,000 shrubs, the water used is harvested from rainfall.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

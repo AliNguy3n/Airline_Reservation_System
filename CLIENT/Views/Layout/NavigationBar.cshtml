@@ -1,0 +1,38 @@
+
+<nav class="navbar navbar-expand-md navbar-toggleable-md navbar-light bg-white  mb-3">
+    <div class="container-fluid">
+        <a class="navbar-brand m-0 p-0 mx-lg-5 d-flex align-items-center" asp-area="" asp-controller="AirlineHome" asp-action="Index">
+            <img src="https://imagestorage00.blob.core.windows.net/storageimage/logo_main.png" height="60px" width="auto" alt="Logo" class="me-2" />
+            <span class="text-dark fs-5" style="font-weight:500;">Airline Reservation</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="navbar-collapse collapse d-md-inline-flex justify-content-between mx-lg-4">
+            <ul class="navbar-nav flex-grow-1 justify-content-around">
+                <li class="nav-item ">
+                    <a class="nav-link text-dark fs-6 " style="font-weight:500;" asp-area="" asp-controller="AirlineHome" asp-action="Booking">Book</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fs-6 " style="font-weight:500;" asp-area="" asp-controller="AirlineHome" asp-action="Travel">Travel info</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fs-6" style="font-weight:500;" asp-area="" asp-controller="AirlineHome" asp-action="Checkin">Check in</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fs-6 " style="font-weight:500;" asp-area="" asp-controller="AirlineHome" asp-action="About">About</a>
+                </li>
+            </ul>
+        </div>
+        <div class="navbar-collapse collapse d-md-inline-flex justify-content-between mx-lg-3">
+            <ul class="navbar-nav flex-grow-1 justify-content-end">
+                @Html.Partial("~/Views/Layout/LoginPartial.cshtml")
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+<script src="~/js/navigationhandle.js" asp-append-version="true"></script> 

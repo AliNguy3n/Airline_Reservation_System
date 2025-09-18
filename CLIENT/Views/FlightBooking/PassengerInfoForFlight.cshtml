@@ -1,0 +1,164 @@
+﻿﻿
+@{
+    ViewData["Title"] = "PassengerInforForFlight";
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+@model CLIENT.Models.BookingViewModel;
+@* Phần thực hiện Step 6: *@
+<style>
+    .background_image {
+        position: relative;
+<<<<<<< HEAD
+        z-index: 0; /* Đặt lớp nền phía sau */
+=======
+        z-index: 0; 
+>>>>>>> b5b9186 (Done-Latest)
+    }
+
+        .background_image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+<<<<<<< HEAD
+            background-image: url("/publicresource/img/world_map_with_points.svg");
+=======
+            background-image: url("https://imagestorage00.blob.core.windows.net/storageimage/world_map_with_points.svg");
+>>>>>>> b5b9186 (Done-Latest)
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05; /* Thay đổi độ mờ */
+            z-index: -1; /* Đưa background xuống dưới nội dung */
+        }
+</style>
+<div class="d-flex flex-row  w-100 flex-wrap mt-5 background_image">
+    <div class="p-10 d-flex flex-column justify-content-center align-items-start col-6 col-lg-3 me-3">
+        <form asp-controller="FlightBooking" asp-action="SubmitFlight" method="post">
+<<<<<<< HEAD
+            @for (int i = 0; i < ViewBag.PassengerCounts; i++) 
+=======
+            @for (int i = 0; i < ViewBag.PassengerCounts; i++)
+>>>>>>> b5b9186 (Done-Latest)
+            {
+                <div class="row flex-grow-1">
+                    <h4 class="text-secondary">
+                        Passenger @(i + 1)
+                        <span>
+                            <i class="fa-solid fa-person-walking-luggage "></i>
+                        </span>
+<<<<<<< HEAD
+                        </h4>
+=======
+                    </h4>
+>>>>>>> b5b9186 (Done-Latest)
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerGender@i" class="form-label">Gender</label>
+                        <select class="form-select" aria-label="Passenger Gender" name="Passengers[@i].Gender" id="formGroupPassengerGender@i">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <span asp-validation-for="Passengers[@i].Gender" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerFirstName@i" class="form-label">First name/middle name on passport</label>
+                        <input type="text" class="form-control" name="Passengers[@i].FirstName" id="formGroupPassengerFirstName@i" placeholder="First name" />
+                        <span asp-validation-for="Passengers[@i].FirstName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerLastName@i" class="form-label">Last name</label>
+                        <input type="text" class="form-control" name="Passengers[@i].LastName" id="formGroupPassengerLastName@i" placeholder="Last name" />
+                        <span asp-validation-for="Passengers[@i].LastName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerDateDOB@i" class="form-label">Day of Birth</label>
+                        <input type="date" class="form-control" name="Passengers[@i].DateOfBirth" id="formGroupPassengerDateDOB@i" />
+                        <span asp-validation-for="Passengers[@i].DateOfBirth" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerPhone@i" class="form-label">Phone number:</label>
+                        <input type="number" class="form-control" name="Passengers[@i].PhoneNumber" id="formGroupPassengerPhone@i" placeholder="Phone " />
+                        <span asp-validation-for="Passengers[@i].PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerCardNumber@i" class="form-label">Credit Card Number:</label>
+                        <input type="text" class="form-control" name="Passengers[@i].CardNumber" id="formGroupPassengerPhone@i" placeholder="Credit Card " />
+                        <span asp-validation-for="Passengers[@i].CardNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerAddress@i" class="form-label">Address:</label>
+                        <input type="text" class="form-control" name="Passengers[@i].Address" id="formGroupPassengerAddress@i" placeholder="Address" />
+                        <span asp-validation-for="Passengers[@i].Address" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3 w-100">
+                        <label for="formGroupPassengerNationality@i" class="form-label">Nationality:</label>
+                        <input type="text" class="form-control" name="Passengers[@i].Nationality" id="formGroupPassengerNationality@i" placeholder="Nationality" />
+                        <span asp-validation-for="Passengers[@i].Nationality" class="text-danger"></span>
+                    </div>
+
+                    <input type="hidden" id="Passengers[@i].DepartureSeat" name="Passengers[@i].DepartureSeat" value="SomeValue1">
+                    <input type="hidden" id="Passengers[@i].ReturnSeat" name="Passengers[@i].ReturnSeat" value="SomeValue1">
+                    <input type="hidden" id="Passengers[@i].Baggage" name="Passengers[@i].Baggage" value="">
+                    <input type="hidden" id="Passengers[@i].Meal" name="Passengers[@i].Meal" value="">
+                    <input type="hidden" id="Passengers[@i].Lounge" name="Passengers[@i].Lounge" value="">
+                    <input type="hidden" id="Passengers[@i].PassengerId" name="Passengers[@i].PassengerId" value="0">
+                </div>
+            }
+            <input type="hidden" name="ScheduleIds[0]" id="ScheduleIds[0]" value="0">
+            <input type="hidden" name="ScheduleIds[1]" id="ScheduleIds[1]" value="0">
+            <input type="hidden" name="ScheduleIds[2]" id="ScheduleIds[2]" value="0">
+            <input type="hidden" name="ScheduleIds[3]" id="ScheduleIds[3]" value="0">
+            <div class="my-3 d-flex justify-content-center align-items-end w-100">
+                <input class="btn btn-primary" style="border-radius:8px;" type="submit" value="Submit">
+            </div>
+        </form>
+
+
+    </div>
+    <div class="col-6 ms-sm-1 ms-lg-5">
+        <div class="p-10 d-flex flex-column justify-content-center align-items-start me-3" id="flightFinal-Container">
+            <div class="row flex-grow-1 " id="departureflightInfoFinal-Container">
+<<<<<<< HEAD
+
+=======
+>>>>>>> b5b9186 (Done-Latest)
+            </div>
+            <div class="row flex-grow-1 mt-4" id="returnflightInfoFinal-Container">
+            </div>
+
+            <h4 class="mt-4 text-secondary">
+                Accompanying services and seat number
+                <span>
+                    <i class="fa-solid fa-mug-saucer"></i>
+                </span>
+<<<<<<< HEAD
+                </h4>
+            <div class="row flex-grow-1 mt-4 border border-1 ctborder-8" style="border-radius:12px" id="departureflightOptionFinal-Container">
+
+=======
+            </h4>
+            <div class="row flex-grow-1 mt-4 border border-1 ctborder-8" style="border-radius:12px" id="departureflightOptionFinal-Container">
+>>>>>>> b5b9186 (Done-Latest)
+            </div>
+
+
+            <div class="row flex-grow-1 mt-4 border border-1 ctborder-8"  id="returnflightOptionFinal-Container">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/passengerinfoforflight.js" asp-append-version="true">
+
+</script>

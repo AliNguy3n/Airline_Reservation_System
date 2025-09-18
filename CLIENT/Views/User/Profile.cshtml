@@ -1,0 +1,43 @@
+﻿
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/User/profile.css" asp-append-version="true" />
+@* Bocking form for index View *@
+
+<section id="tabs" class="project-tab">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <nav>
+                    <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                        <a class="nav-item nav-link active" id="information-tab"data-bs-toggle="tab" href="#information-tab-pane" role="tab" 
+                        aria-controls="information-tab-pane" aria-selected="true">
+                            <i class="fa-solid fa-info-circle"></i>
+                            <span>Information</span>
+                        </a>
+                        <a class="nav-item nav-link" id="security-tab"data-bs-toggle="tab" href="#security-tab-pane" role="tab" aria-controls="security-tab-pane" aria-selected="false">
+                            <i class="fa-solid fa-shield"></i>
+                            <span>Security</span>
+                        </a>
+                    </div>
+                </nav>
+                <div class="tab-content" id="nav-tabContent">
+                    <div class="tab-pane fade show active p-3" id="information-tab-pane" role="tabpanel" aria-labelledby="information-tab">
+                        @* Render partial view for Information *@
+                        @{
+                            Html.RenderPartial("~/Views/User/Information.cshtml");
+                        }
+                    </div>
+                    <div class="tab-pane fade show p-3" id="security-tab-pane" role="tabpanel" aria-labelledby="security-tab">
+                        @* Render partial view for Information *@
+                        @{
+                            Html.RenderPartial("~/Views/User/Security.cshtml");
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

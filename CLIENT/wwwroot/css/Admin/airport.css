@@ -1,0 +1,262 @@
+﻿@import url('https://fonts.cdnfonts.com/css/kevlar-underwear');
+@import url('https://fonts.cdnfonts.com/css/oprah-suede');
+@import url('https://fonts.cdnfonts.com/css/infrared');
+
+/* Header cells */
+thead tr th {
+    padding: 10px;
+    text-align: center; 
+    font-weight: bold;
+    border: 1px solid #ddd; 
+}
+thead {
+    background-color: #343a40;
+    color: #fff
+}
+
+
+table {
+    border-collapse: collapse; 
+    width: auto; 
+    margin: 0 auto; 
+}
+
+/* Table rows */
+tbody tr{
+    text-align:center;
+}
+
+tbody td {
+    vertical-align: middle;
+}
+
+
+
+/* Style button */
+/* ----------------------------------------- BUTTON ---------------------------------------------------------- */
+.button {
+    position: relative;
+    width: 160px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    border: 1px solid #34974d;
+    background-color: #3aa856;
+}
+
+.button, .button__icon, .button__text {
+    transition: all 0.3s;
+}
+
+    .button .button__text {
+        transform: translateX(30px);
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .button .button__icon {
+        position: absolute;
+        transform: translateX(113px);
+        height: 100%;
+        width: 40px;
+        background-color: #34974d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .button .svg {
+        width: 30px;
+        stroke: #fff;
+    }
+
+    .button:hover {
+        background: #34974d;
+    }
+
+        .button:hover .button__text {
+            color: transparent;
+        }
+
+        .button:hover .button__icon {
+            width: 148px;
+            transform: translateX(0);
+        }
+
+    .button:active .button__icon {
+        background-color: #2e8644;
+    }
+
+    .button:active {
+        border: 1px solid #2e8644;
+    }
+/* ------------------------------------------------------------- BIN DELETE ---------------------------------------------------------------------------------- */
+.bin-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background-color: rgb(255, 95, 95);
+    cursor: pointer;
+    border: 3px solid rgb(255, 201, 201);
+    transition-duration: 0.3s;
+}
+
+.bin-bottom {
+    width: 15px;
+}
+
+.bin-top {
+    width: 17px;
+    transform-origin: right;
+    transition-duration: 0.3s;
+}
+
+.bin-button:hover .bin-top {
+    transform: rotate(45deg);
+}
+
+.bin-button:hover {
+    background-color: rgb(255, 0, 0);
+}
+
+.bin-button:active {
+    transform: scale(0.9);
+}
+
+/* ------------------------------------------------------------------------ EDIT -------------------------------------------------------------*/
+
+
+.editBtn {
+    width: 50px;
+    height: 50px;
+    border-radius: 20px;
+    border: none;
+    background-color: rgb(93, 93, 116);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.123);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+    .editBtn::before {
+        content: "";
+        width: 200%;
+        height: 200%;
+        background-color: rgb(102, 102, 141);
+        position: absolute;
+        z-index: 1;
+        transform: scale(0);
+        transition: all 0.3s;
+        border-radius: 50%;
+        filter: blur(10px);
+    }
+
+    .editBtn:hover::before {
+        transform: scale(1);
+    }
+
+    .editBtn:hover {
+        box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.336);
+    }
+
+    .editBtn svg {
+        height: 17px;
+        fill: white;
+        z-index: 3;
+        transition: all 0.2s;
+        transform-origin: bottom;
+    }
+
+    .editBtn:hover svg {
+        transform: rotate(-15deg) translateX(5px);
+    }
+
+    .editBtn::after {
+        content: "";
+        width: 25px;
+        height: 1.5px;
+        position: absolute;
+        bottom: 19px;
+        left: -5px;
+        background-color: white;
+        border-radius: 2px;
+        z-index: 2;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease-out;
+    }
+
+    .editBtn:hover::after {
+        transform: scaleX(1);
+        left: 0px;
+        transform-origin: right;
+    }
+
+
+
+
+/* ------------------------------------ LOGO -------------------------------------------------------------*/
+.custom-logo{
+    width: 100px;
+    height: 50px;
+    object-fit: contain;
+}
+
+
+/*  -------------------------------------------------------------------- Sidebar active --------------------------------------------------------------------*/
+
+a {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+    a.sidebar-link {
+        padding: .625rem 1.625rem;
+        color: #e9ecef;
+        position: relative;
+        display: block;
+        font-size: 1.25rem;
+        border-radius: 15px;
+        margin: 5px 10px;
+    }
+
+        a.sidebar-link:hover {
+            background-color: #2c2c2c;
+        }
+
+        a.sidebar-link.active {
+            background-color: #2c2c2c;
+        }
+
+.sidebar-logo {
+    padding: 1.15rem 1.5rem;
+}
+
+    .sidebar-logo a {
+        color: #e9ecef;
+        font-size: 2.2rem;
+        font-weight: 600;
+        font-family: 'Oprah Suede', sans-serif;
+    }
+
+
+/* ----------------------------------------------------- TH ACTION -----------------------------------------------------------*/
+
+table .action-column {
+    white-space: nowrap; 
+    width: 1%;
+}
+
+.d-flex {
+    display: flex;
+    gap: 10px;
+}

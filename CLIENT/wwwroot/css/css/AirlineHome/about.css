@@ -1,0 +1,352 @@
+﻿/* --------------------------------------------------- IMPORT -------------------------------------- */
+@import url('https://fonts.cdnfonts.com/css/rubik-one');
+
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* -------------------------------------------------- BACKGROUND ----------------------------------- */
+.background-radial-gradient {
+    background-image: radial-gradient(circle at top left, rgba(40, 40, 40, 0.79) 0%, rgba(40, 40, 40, 0.5) 100%), 
+        url('https://i.pinimg.com/736x/6f/f9/a2/6ff9a2139a5e448d03fb7728beda73bd.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    padding: 20px;
+}
+
+/* -------------------------------------------------- ABOUT US ----------------------------------- */
+.about-us {
+    border-left: 10px solid #FFB200;
+    padding: 20px;
+    height: auto;
+    margin-top: 20px;
+}
+
+    .about-us h1 {
+        color: white;
+        font-size: 2.5rem;
+        white-space: normal;
+        word-wrap: break-word;
+        max-width: 100%;
+        padding-left: 10px;
+        font-family: 'Rubik One', sans-serif;
+    }
+
+    .about-us p {
+        color: white;
+        font-size: 1rem;
+        max-width: 100%;
+        font-family: 'Rubik One', sans-serif;
+    }
+
+/* -------------------------------------------------- ABOUT CONTENT ----------------------------------- */
+.about-content {
+    height: auto;
+    position: relative;
+    margin-top: 30px;
+}
+
+    .about-content h2 {
+        color: #FFB200;
+        font-size: 2rem;
+        max-width: 100%;
+        padding-left: 10px;
+        font-family: 'Rubik One', sans-serif;
+    }
+
+/* -------------------------------------------------- SYSTEM OBJECT ----------------------------------- */
+.system-object {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 20px;
+}
+
+    .system-object .system-object-icon {
+        color: #FFB200;
+        font-size: 3rem;
+        margin-right: 20px;
+        font-weight: lighter;
+    }
+
+.subcontent {
+    margin-left: 10px;
+    width: 100%;
+}
+
+    .subcontent h4 {
+        color: white;
+        font-size: 1.25rem;
+        font-family: 'Rubik One', sans-serif;
+    }
+
+    .subcontent p {
+        color: white;
+        font-size: 0.9rem;
+    }
+
+
+/* -------------------------------------------------- BUTTON PROFILO  ----------------------------------- */
+button {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    outline: none;
+    border: 0;
+    vertical-align: middle;
+    text-decoration: none;
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+    font-family: inherit;
+}
+
+    button.learn-more {
+        width: 12rem;
+        height: auto;
+    }
+
+        button.learn-more .circle {
+            transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+            position: relative;
+            display: block;
+            margin: 0;
+            width: 3rem;
+            height: 3rem;
+            background: #FFB200;
+            border-radius: 1.625rem;
+        }
+
+            button.learn-more .circle .icon {
+                transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                margin: auto;
+                background: #fff;
+            }
+
+                button.learn-more .circle .icon.arrow {
+                    transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+                    left: 0.625rem;
+                    width: 1.125rem;
+                    height: 0.125rem;
+                    background: none;
+                }
+
+                    button.learn-more .circle .icon.arrow::before {
+                        position: absolute;
+                        content: "";
+                        top: -0.29rem;
+                        right: 0.0625rem;
+                        width: 0.625rem;
+                        height: 0.625rem;
+                        border-top: 0.125rem solid #fff;
+                        border-right: 0.125rem solid #fff;
+                        transform: rotate(45deg);
+                    }
+
+        button.learn-more .button-text {
+            transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 0.75rem 0;
+            margin: 0 0 0 1.85rem;
+            color: #fff;
+            font-weight: 700;
+            line-height: 1.6;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+    button:hover .circle {
+        width: 100%;
+    }
+
+        button:hover .circle .icon.arrow {
+            background: #fff;
+            transform: translate(1rem, 0);
+        }
+
+    button:hover .button-text {
+        color: #fff;
+    }
+
+form{
+    margin-top: 4rem;
+}
+
+
+
+
+
+/* -------------------------------------------------- GROUP ABOUT  ----------------------------------- */
+.custom-underline {
+    position: relative;
+    text-align: center;
+}
+
+.custom-underline-item {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 30px;
+    font-family: 'Rubik One', sans-serif;
+}
+
+    .custom-underline-item::after {
+        content: '';
+        display: block;
+        width: 40%; 
+        height: 4px; 
+        background-color: #FFB200; 
+        position: absolute;
+        bottom: -20px; 
+        left: 27%; 
+    }
+
+
+
+.group-about-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 10px;
+}
+
+
+.group-about-text {
+    background-color: #f4f4f4;
+}
+
+    .group-about-text h1{
+        font-weight: bold;
+    }
+
+    .group-about-text p{
+        font-size: 16px;
+    }
+
+
+
+.group-about-image img{
+       width: 250px;
+       height: auto;
+       object-fit: cover;
+}
+
+
+
+/*  ----------------------------------------------------------------------- QUOTE ------------------------------------------------ */
+.quote-container{
+    width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.quote-text {
+    margin-top: 20px;
+    color: #838f93;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+
+/* -------------------------------------------------- RESPONSIVE ----------------------------------- */
+/* Small devices (phones) */
+@media (max-width: 576px) {
+    .about-us h1 {
+        font-size: 1.8rem;
+    }
+
+    .about-us p {
+        font-size: 0.9rem;
+    }
+
+    .about-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .system-object .system-object-icon {
+        font-size: 2.5rem;
+    }
+
+    .subcontent h4 {
+        font-size: 1rem;
+    }
+
+    .subcontent p {
+        font-size: 0.8rem;
+    }
+    .group-about-image img {
+        width: 220px;
+        height: auto;
+        object-fit: cover;
+    }
+    .quote-container {
+        width: 380px;
+        margin: 0 auto;
+        text-align: center;
+        margin-top: 100px;
+    }
+}
+
+/* Medium devices (tablets) */
+@media (min-width: 577px) and (max-width: 768px) {
+    .about-us h1 {
+        font-size: 2.2rem;
+    }
+
+    .about-us p {
+        font-size: 1rem;
+    }
+
+    .about-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .system-object .system-object-icon {
+        font-size: 3rem;
+    }
+    .group-about-image img {
+        width: 300px;
+        height: auto;
+        object-fit: cover;
+    }
+}
+
+/* Large devices (desktops) */
+@media (min-width: 769px) {
+    .about-us h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-us p {
+        font-size: 1rem;
+    }
+
+    .about-content h2 {
+        font-size: 2rem;
+    }
+
+    .system-object .system-object-icon {
+        font-size: 3.5rem;
+    }
+}

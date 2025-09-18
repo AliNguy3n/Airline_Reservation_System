@@ -1,0 +1,199 @@
+﻿
+@{
+    Layout = "~/Views/Layout/MainLayout.cshtml";
+}
+
+
+<link rel="stylesheet" href="~/css/AirlineHome/about.css" />
+<!-- --------------------------------------------------------- Header Content ---------------------------------------------------- -->
+<section class="background-radial-gradient">
+    <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+        <div class="row gx-lg-5 align-items-center mb-5">
+            <div class="col-lg-6 mb-5 mb-lg-0 " style="z-index: 10">
+                <div class="about-us">
+                    <h1>
+                        About Us <br />
+                        Airline Reservation System
+                    </h1>
+                    <br/>
+                    <p>
+                        The project is to design an airline reservation system that will take care of all the reservation
+                        related issues and will give the result in quick time.
+                    </p>
+                </div>
+                <form asp-action="About" asp-controller="AirlineHome" method="get">
+                    <button type="submit" class="learn-more">
+                        <span class="circle" aria-hidden="true">
+                            <span class="icon arrow"></span>
+                        </span>
+                        <span class="button-text">View More</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- --------------------------------------------------------- Sub Content ---------------------------------------------------- -->
+            <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+                <div class="about-content">
+                    <h2>What we do</h2>
+                    <div class="system-object">
+                        <i class="fa-solid fa-object-group system-object-icon"></i>
+                         
+                        <div class="subcontent">
+                            <div>
+                                <h4>System Objectives</h4>
+                                <p>
+                                    The Airline Reservation System (ARS) is a software application to assist an airline
+                                    with transactions related to making ticket reservations
+                                </p>
+                             </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="system-object">
+                        <i class="fa-regular fa-eye system-object-icon"></i>
+                        <div class="subcontent">
+                            <div>
+                                <h4>System Context</h4>
+                                <p>
+                                    The ARS will provide the following types of easy-to-use, interactive, and intuitive
+                                    graphical and telephonic interfaces.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="system-object">
+                        <i class="fa-solid fa-address-card system-object-icon"></i>
+                        <div class="subcontent">
+                            <div>
+                                <h4>Proposed Solution</h4>
+                                <p>
+                                    The system shall allow any user (registered or non registered) to access the details
+                                    about the arrival and departure times of a flight by requesting the user to input the
+                                    flight number and date.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="group-about mt-4">
+    <div class="custom-underline">
+        <h1 class="custom-underline-item">
+            About AR System
+        </h1>
+    </div>
+
+    <!-- ------------------------------------- Airline Reservation -----------------------------------------------  -->
+    <div class="group-about-content">
+        
+        <div class="group-about-text">
+            <h1>Airline Reservation</h1>
+            <p>
+                The Airline Reservation System (ARS) is a software application to assist an airline
+                with transactions related to making ticket reservations, which includes blocking,
+                reserving, canceling and rescheduling tickets.
+            </p>
+            <p>
+                Maintain customer information in case of emergency, e.g. flight cancellation due to
+                inclement weather. The profile can also be used by the airline company to track user
+                preferences and travel patterns to serve them better, plan routes, for better marketing
+                and efficient scheduling of flights.
+            </p>
+            <p>
+                A survey conducted by airline companies shows that users of an existing reservation
+                system would respond favorably to an ARS that satisfied or helped them satisfy the
+                following objectives:
+            </p>
+            <form asp-action="Booking" asp-controller="AirlineHome" method="get">
+                <button type="submit" class="learn-more">
+                    <span class="circle" aria-hidden="true">
+                        <span class="icon arrow"></span>
+                    </span>
+                    <span class="button-text" style="color: black;">BOOK NOW</span>
+                </button>
+            </form>
+        </div>
+        <div class="group-about-image">
+            <img src="https://i.pinimg.com/736x/0a/b2/7e/0ab27e840149b83d62d483721aef94fe.jpg" />
+        </div>
+    </div>
+
+    <!-- ------------------------------------- Travel -----------------------------------------------  -->
+    <div class="group-about-content">
+
+        <div class="group-about-text">
+            <h1>Travel</h1>
+            <p>
+                Nestled in the mountains of northern Vietnam, Sapa is famous for its terraced rice fields, misty landscapes, and ethnic minority villages. 
+                Trekking through the scenic valleys and meeting the local tribes, 
+                including the Black H'mong and Red Dzao, is an unforgettable experience.
+            </p>
+            <p>
+                While in Sapa, make sure to visit the local markets, where you can buy handmade textiles and souvenirs. 
+                The weather here is cool year-round,
+                making it an excellent destination for trekking and enjoying the breathtaking views.
+            </p>
+            <form asp-action="Travel" asp-controller="AirlineHome" method="get">
+                <button type="submit" class="learn-more">
+                    <span class="circle" aria-hidden="true">
+                        <span class="icon arrow"></span>
+                    </span>
+                    <span class="button-text" style="color: black;">View More</span>
+                </button>
+            </form>
+        </div>
+        <div class="group-about-image">
+            <img src="https://i.pinimg.com/736x/17/47/53/174753ef051b3d126a442ca7d6f43d7c.jpg" />
+        </div>
+    </div>
+
+    <!-- ------------------------------------- Check in -----------------------------------------------  -->
+    <div class="group-about-content">
+        <div class="group-about-text">
+            <h1>Checkin</h1>
+            <p>
+                Just arrived in Paris and I’m already in love with the charm of this beautiful city. 
+                The streets are lined with history, and I can’t wait to explore the iconic landmarks like the Eiffel Tower, 
+                the Louvre Museum, and Notre-Dame Cathedral.
+            </p>
+            <p>
+                The atmosphere here is unlike anywhere else – from the cafes along the Seine to the quiet beauty of Montmartre. 
+                I’m excited to dive into the local culture, try authentic French pastries, 
+                and stroll through the picturesque neighborhoods.
+            </p>
+
+            <p>
+                Looking forward to sharing more of my Parisian adventure!
+            </p>
+            <p>#Paris #CityOfLight #TravelDiaries #ExploreParis #Wanderlust #FrenchAdventure</p>
+            <form asp-action="Checkin" asp-controller="AirlineHome" method="get">
+                <button type="submit" class="learn-more">
+                    <span class="circle" aria-hidden="true">
+                        <span class="icon arrow"></span>
+                    </span>
+                    <span class="button-text" style="color: black;">View More</span>
+                </button>
+            </form>
+        </div>
+        <div class="group-about-image">
+            <img src="https://i.pinimg.com/736x/a6/da/73/a6da735b32f6b3a89f3c06584b63dcb9.jpg" />
+        </div>
+    </div>
+
+    <!-- ------------------------------------- Quote -----------------------------------------------  -->
+    <div class="quote-container">
+        <h3 class="quote-content">
+            “The fascination of flight can’t be expressed with words. But it really lies beyond the capabilities of human endeavor.”
+        </h3>
+        <p class="quote-text">Sir Richard Branson, Screw It, Let’s Do It: Lessons in Life</p>
+    </div>
+</section>

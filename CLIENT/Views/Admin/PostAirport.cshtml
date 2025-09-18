@@ -1,0 +1,76 @@
+﻿@model CLIENT.DTO.Admin.AirportDTO
+@{
+    Layout = null;
+}
+<style>
+    .custom-select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M6%209l-3-3h6z%22/%3E%3C/svg%3E');
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 12px 12px;
+        padding-right: 30px;
+    }
+</style>
+
+@using (Html.BeginForm("PostAirport", "Admin", FormMethod.Post))
+{
+    <div class="modal" tabindex="-1" id="addAirport">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="addAirportLabel">New Airport</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex flex-column gap-3">
+                        <!-- Airport Code -->
+                        <div class="form-group">
+                            <label asp-for="AirportCode" class="form-label"></label>
+                            <input asp-for="AirportCode" class="form-control" />
+                            <span asp-validation-for="AirportCode" class="text-danger"></span>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="form-group">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <!-- City -->
+                        <div class="form-group">
+                            <label asp-for="City" class="form-label"></label>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+
+                        <!-- Country -->
+                        <div class="form-group">
+                            <label asp-for="Country" class="form-label"></label>
+                            <input asp-for="Country" class="form-control" />
+                            <span asp-validation-for="Country" class="text-danger"></span>
+                        </div>
+
+
+                        <!-- Timezone -->
+                        <div class="form-group">
+                            <label asp-for="Timezone" class="form-label"></label>
+                            <select asp-for="Timezone" class="form-control">
+                                <option value="">-- Select Timezone --</option>
+                                <option value="Asia/Ho_Chi_Minh">Asia/Ho_Chi_Minh</option>
+                            </select>
+                            <span asp-validation-for="Timezone" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

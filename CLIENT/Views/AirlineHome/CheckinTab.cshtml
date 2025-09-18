@@ -1,0 +1,41 @@
+@model CLIENT.DTO.FlightBooking.FlightStatusDTO;
+
+
+@using (Html.BeginForm("CheckinTab", "AirlineHome", FormMethod.Post))
+{
+    <div class="d-flex justify-content-start align-items-center flex-grow-1 ">
+        <!-- Input for 'Ticket Numnbers' location -->
+        <div class="form-group px-lg-3 flex-grow-1">
+            <label asp-for="TicketNumber">Ticket Number:</label>
+            <input type="text" id="ticketnumber" asp-for="TicketNumber" class="form-control" placeholder="Enter Ticket Number">
+        </div>
+
+        <!-- Input for 'Last Name' location -->
+        <div class="form-group px-lg-3 flex-grow-1">
+            <label asp-for="LastName">Last Name:</label>
+            <input type="text" id="lastname" asp-for="LastName" class="form-control" placeholder="Enter Last Name">
+        </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group px-lg-3">
+            <button type="submit" id="findflight" disabled class="btn btn-primary mt-3">Find Flights</button>
+        </div>
+    </div>
+}
+
+<script>
+    const buttonFindFlight = document.getElementById('findflight');
+    const ticketnumber1 = document.getElementById('ticketnumber');
+    const lastname1 = document.getElementById('lastname')
+    function checkFormValidity() {
+        if (ticketnumber1.value.trim() !== "" && lastname1.value.trim() !== "") {
+            buttonFindFlight.disabled = false;
+        }
+        else {
+            buttonFindFlight.disabled = true;
+        }
+    }
+
+    ticketnumber1.addEventListener('input', checkFormValidity)
+    lastname1.addEventListener('input', checkFormValidity)
+
+</script>  

@@ -1,0 +1,94 @@
+﻿@model IEnumerable<CLIENT.DTO.Admin.AccountWithPassengerDTO>
+
+@{
+    Layout = "~/Views/Layout/AdminLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Passenger</title>
+</head>
+<body>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TicketNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TicketTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PaymentStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PaymentTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Passenger.FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Passenger.LastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Passenger.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Passenger.Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Passenger.Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Passenger.SkyMiles)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TicketNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.TicketTime)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaymentStatus)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PaymentTime)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Passenger.FirstName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Passenger.LastName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Passenger.Address)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Passenger.Phone)
+                    </td>
+                    <td>
+                        @(item.Passenger.Gender ? "Male" : "Female")
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Passenger.SkyMiles)
+                    </td>
+                </tr>
+}
+        </tbody>
+</table>
+</body>
+</html>

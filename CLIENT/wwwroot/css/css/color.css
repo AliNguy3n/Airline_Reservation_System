@@ -1,0 +1,18 @@
+﻿:root {
+    --bs-primary: #1B3165;
+
+    --secondary: #FF4B4B;
+    --tertiary: #02A9EB;
+    --quaternary: #A4FFD9;
+    --base: #FFFFFF;
+    --bdprimary: #E2E8F0;
+    --bdsecondary: #D9D9D9;
+    --bdtertiary: #02A9EB;
+    --brprimary: #E2E8F0;
+    --brsecondary: #F4F4F4;
+
+    --gprimary: #D9D9D9;
+    --gsecondary: #D9D9D9;
+    --gtertiary: #D9D9D9;
+    --gquaternary: #D9D9D9;
+}

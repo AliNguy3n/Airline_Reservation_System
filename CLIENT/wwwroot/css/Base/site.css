@@ -1,0 +1,166 @@
+﻿
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+main {
+    flex: 1; 
+}
+
+
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+
+@media (min-width: 480px) and ( max-width: 576px) {
+    html {
+        font-size: 20px
+    }
+
+    .contact-icon h5 {
+        flex-direction: column;
+        text-align: center;
+    }
+
+
+    .contact-icon .d-flex {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    :root {
+        --cprimary: #1B3165;
+        --csecondary: #FF4B4B;
+        --ctertiary: #02A9EB;
+        --cquaternary: #A4FFD9;
+        --cbase: #FFFFFF;
+        --cbdprimary: #E2E8F0;
+        --cbdsecondary: #D9D9D9;
+        --cbdtertiary: #02A9EB;
+        --cbrprimary: #E2E8F0;
+        --cbrsecondary: #F4F4F4;
+        --cgprimary: #D9D9D9;
+        --cgsecondary: #D9D9D9;
+        --cgtertiary: #D9D9D9;
+        --cgquaternary: #D9D9D9;
+    }
+
+    .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+        box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    }
+
+    html {
+        position: relative;
+        min-height: 100%;
+    }
+
+
+
+    body {
+        margin-bottom: 60px;
+        font-family: 'Roboto Condensed', sans-serif;
+    }
+
+
+
+
+    /* Custom Arrow */
+    .custom-select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M6%209l-3-3h6z%22/%3E%3C/svg%3E');
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 12px 12px;
+        padding-right: 30px;
+    }
+
+
+    /* Custom Sidebar */
+
+    /*Author: AliNguy3n*/
+    /*This is attribute for AirlineHome_ Index_ Tabs Background*/
+    .home-tabs-bg {
+        background-color: var(--cbrprimary);
+    }
+
+    /* Custom border - 8px */
+    .ctborder-8 {
+        border-radius: 8px !important;
+    }
+
+    .ctborder-r-8 {
+        border-radius: 0 8px 8px 0 !important;
+    }
+
+    .ctborder-l-8 {
+        border-radius: 8px 0 0 8px !important;
+    }
+
+    .ctborder-t-8 {
+        border-radius: 8px 8px 0 0 !important;
+    }
+
+    .ctborder-b-8 {
+        border-radius: 0 0 8px 8px !important;
+    }
+
+    /* Custom border - 12px */
+    .ctborder-12 {
+        border-radius: 12px !important;
+    }
+
+    .ctborder-r-12 {
+        border-radius: 0 12px 12px 0 !important;
+    }
+
+    .ctborder-l-12 {
+        border-radius: 12px 0 0 12px !important;
+    }
+
+    .ctborder-t-12 {
+        border-radius: 12px 12px 0 0 !important;
+    }
+
+    .ctborder-b-12 {
+        border-radius: 0 0 12px 12px !important;
+    }
+
+    /* Custom border - 16px */
+    .ctborder-16 {
+        border-radius: 16px !important;
+    }
+
+    .ctborder-r-16 {
+        border-radius: 0 16px 16px 0 !important;
+    }
+
+    .ctborder-l-16 {
+        border-radius: 16px 0 0 16px !important;
+    }
+
+    .ctborder-t-16 {
+        border-radius: 16px 16px 0 0 !important;
+    }
+
+    .ctborder-b-16 {
+        border-radius: 0 0 16px 16px !important;
+    }

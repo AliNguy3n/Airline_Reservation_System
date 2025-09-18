@@ -1,0 +1,67 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+<div class="d-flex justify-content-center">
+    <div class="col-lg-11">
+        <h2 class="fst-italic">
+            Start planning your next trip
+        </h2>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center">
+    <div class="col-lg-11">
+        <div class="row row-cols-1 row-cols-md-2 g-4 g-md-5">
+            @* Card 1 *@
+            <div class="col">
+                <div class="card text-bg-dark">
+                    @if (ViewBag.Planing1?.Image != null)
+                    {
+                        <img src="https://imagestorage00.blob.core.windows.net/storageimage/@ViewBag.Planing1.Image" class="bd-placeholder-img bd-placeholder-img-lg card-img" alt="Card image" style="height: 320px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <svg class="bd-placeholder-img bd-placeholder-img-lg card-img" width="auto" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Card image" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <title>Placeholder</title>
+                            <rect width="100%" height="100%" fill="#f5f5f5"></rect>
+                            <text x="50%" y="50%" fill="#dee2e6" dy=".3em">Card image</text>
+                        </svg>
+                    }
+
+                    <div class="card-img-overlay d-flex flex-column justify-content-end align-items-start">
+                        <h2 class="card-title text-end fst-italic text-secondary"> @ViewBag.Planing1?.Title</h2>
+                        <h4 class="card-text text-end fst-italic text-secondary">
+                            <small>Last updated @ViewBag.Planing1?.Time mins ago</small>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+            @* Card 2 *@
+            <div class="col">
+                <div class="card text-bg-dark">
+                    @if (ViewBag.Planing2?.Image != null)
+                    {
+                        <img src="https://imagestorage00.blob.core.windows.net/storageimage/@ViewBag.Planing2.Image" class="bd-placeholder-img bd-placeholder-img-lg card-img" alt="Card image" style="height: 320px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <svg class="bd-placeholder-img bd-placeholder-img-lg card-img" width="auto" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Card image" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <title>Placeholder</title>
+                            <rect width="100%" height="100%" fill="#f5f5f5"></rect>
+                            <text x="50%" y="50%" fill="#dee2e6" dy=".3em">Card image</text>
+                        </svg>
+                    }
+
+                    <div class="card-img-overlay d-flex flex-column justify-content-end align-items-start">
+                        <h2 class="card-title text-end fst-italic text-secondary"> @ViewBag.Planing2?.Title</h2>
+                        <h4 class="card-text text-end fst-italic text-secondary">
+                            <small>Last updated @ViewBag.Planing2?.Time mins ago</small>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

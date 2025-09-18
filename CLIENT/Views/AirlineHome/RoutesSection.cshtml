@@ -1,0 +1,90 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="d-flex justify-content-center">
+    <div class="col-lg-11">
+        <h2 class="fst-italic">
+            Popular Routes
+        </h2>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center">
+    <div class="col-lg-11">
+        <div class="row row-cols-1 row-cols-md-3 g-4 g-md-5">
+            @* Card 1 *@
+            <div class="col">
+                <div class="card text-bg-dark">
+                    @if (ViewBag.Route1?.Image != null)
+                    {
+                        <img src="https://imagestorage00.blob.core.windows.net/storageimage/@ViewBag.Route1.Image" class="bd-placeholder-img bd-placeholder-img-lg card-img" alt="Card image" style="height: 320px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <svg class="bd-placeholder-img bd-placeholder-img-lg card-img" width="auto" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Card image" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <title>Placeholder</title>
+                            <rect width="100%" height="100%" fill="#f5f5f5"></rect>
+                            <text x="50%" y="50%" fill="#dee2e6" dy=".3em">Card image</text>
+                        </svg>
+                    }
+
+                    <div class="card-body" style="color: #1B3165;">
+                        <h2 class="card-title text-start fst-italic fs-5">@ViewBag.Route1?.Title</h2>
+                        <h4 class="card-text text-start fst-normal fs-6">Top @ViewBag.Route1?.Top - From: <b>@ViewBag.Route1?.Price</b>$</h4>
+                    </div>
+
+                </div>
+            </div>
+
+            @* Card 2 *@
+            <div class="col">
+                <div class="card text-bg-dark">
+                    @if (ViewBag.Route2?.Image != null)
+                    {
+                        <img src="https://imagestorage00.blob.core.windows.net/storageimage/@ViewBag.Route2.Image" class="bd-placeholder-img bd-placeholder-img-lg card-img" alt="Card image" style="height: 320px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <svg class="bd-placeholder-img bd-placeholder-img-lg card-img" width="auto" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Card image" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <title>Placeholder</title>
+                            <rect width="100%" height="100%" fill="#f5f5f5"></rect>
+                            <text x="50%" y="50%" fill="#dee2e6" dy=".3em">Card image</text>
+                        </svg>
+                    }
+
+                    <div class="card-body" style="color: #1B3165;">
+                        <h2 class="card-title text-start fst-italic fs-5">@ViewBag.Route2?.Title</h2>
+                        <h4 class="card-text text-start fst-normal fs-6">Top @ViewBag.Route2?.Top - From: <b>@ViewBag.Route2?.Price</b>$</h4>
+                    </div>
+
+                </div>
+            </div>
+
+            @* Card 3 *@
+            <div class="col">
+                <div class="card text-bg-dark">
+                    @if (ViewBag.Route3?.Image != null)
+                    {
+                        <img src="https://imagestorage00.blob.core.windows.net/storageimage/@ViewBag.Route3.Image" class="bd-placeholder-img bd-placeholder-img-lg card-img" alt="Card image" style="height: 320px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <svg class="bd-placeholder-img bd-placeholder-img-lg card-img" width="auto" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Card image" preserveAspectRatio="xMidYMid slice" focusable="false">
+                            <title>Placeholder</title>
+                            <rect width="100%" height="100%" fill="#f5f5f5"></rect>
+                            <text x="50%" y="50%" fill="#dee2e6" dy=".3em">Card image</text>
+                        </svg>
+                    }
+
+                    <div class="card-body" style="color: #1B3165;">
+                        <h2 class="card-title text-start fst-italic fs-5">@ViewBag.Route3?.Title</h2>
+                        <h4 class="card-text text-start fst-normal fs-6">Top @ViewBag.Route3?.Top - From: <b>@ViewBag.Route3?.Price</b>$</h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
